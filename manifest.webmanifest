@@ -1,0 +1,18 @@
+{
+  "name": "포리 작업실 · 10cm Studio",
+  "short_name": "포리작업실",
+  "description": "10cm 포리 인형옷 뜨개 도안 리더기, 단수 카운터, 파스텔 옷장 배색 보드 및 원사 쇼핑 위시리스트",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F3EFE7",
+  "theme_color": "#F3EFE7",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
