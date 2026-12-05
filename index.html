@@ -348,6 +348,12 @@
     }
 
     .index-rail {
+      position: sticky;
+      top: calc(56px + env(safe-area-inset-top, 0px));
+      align-self: start;
+      height: calc(100dvh - 56px - env(safe-area-inset-top, 0px));
+      overflow-y: auto;
+      scrollbar-width: thin;
       border-right: 1px solid var(--rule);
       padding: 24px 20px 48px;
       background: var(--bg);
@@ -1694,6 +1700,9 @@
         display: block;
       }
       .index-rail {
+        position: static;
+        height: auto;
+        overflow-y: visible;
         border-right: 0;
         padding: 20px 20px calc(88px + env(safe-area-inset-bottom, 0px));
       }
