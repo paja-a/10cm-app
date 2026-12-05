@@ -132,12 +132,12 @@
       margin: 0;
       padding: 0;
       max-width: 100%;
-      overflow-x: hidden;
       background: var(--bg);
       color: var(--ink);
     }
 
     body {
+      overflow-x: clip;
       font-family: var(--font-sans);
       font-size: 15px;
       letter-spacing: 0.0096em;
@@ -618,6 +618,52 @@
       cursor: pointer;
     }
 
+    .counter-guide-bar {
+      max-width: var(--measure);
+      margin: 8px auto 0;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-body);
+    }
+
+    .guide-part-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.0252em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    body[data-theme="eink"] .guide-part-badge,
+    body[data-theme="eink"] .part-focus-badge {
+      background: #000000;
+      color: #FFFFFF;
+    }
+
+    .part-focus-badge {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.0252em;
+      padding: 2px 8px;
+      border-radius: var(--r-full);
+      background: var(--accent);
+      color: var(--accent-ink);
+      vertical-align: middle;
+    }
+
     /* Section Jump Tabs */
     .doc-tabs {
       border-bottom: 1px solid var(--rule);
@@ -715,7 +761,7 @@
       margin: 34px 0 12px;
       padding-top: 18px;
       border-top: 1px solid var(--rule);
-      scroll-margin-top: 130px;
+      scroll-margin-top: 185px;
     }
 
     .prose h2:first-child {
@@ -731,6 +777,7 @@
       letter-spacing: -0.005em;
       color: var(--ink);
       margin: 22px 0 8px;
+      scroll-margin-top: 185px;
     }
 
     .prose p {
@@ -1874,6 +1921,7 @@
               <button type="button" class="cnt-reset" id="cnt-reset">0으로</button>
             </div>
           </div>
+          <div class="counter-guide-bar" id="counter-guide-bar"></div>
         </div>
         <div class="doc-tabs">
           <div class="doc-tabs-inner" id="step-jump-tabs"></div>
@@ -2281,10 +2329,18 @@
           if (hm) {
             var level = Math.min(4, Math.max(2, hm[1].length));
             var rawTitle = hm[2].replace(/\s*#+\s*$/, '');
-            var hid = 'sec-' + headings.length;
+            if (!opts._allHeadings) opts._allHeadings = [];
+            var hid = 'sec-h-' + opts._allHeadings.length;
             if (level === 2) {
               headings.push({ id: hid, label: rawTitle.replace(/`|\*/g, '').replace(/\(.+\)$/, '').trim() });
+              opts._lastH2 = hid;
             }
+            opts._allHeadings.push({
+              id: hid,
+              level: level,
+              raw: rawTitle.replace(/`|\*/g, '').trim(),
+              h2Id: opts._lastH2 || hid
+            });
             out.push('<h' + level + ' id="' + hid + '">' + formatInline(rawTitle) + '</h' + level + '>');
             i++;
             continue;
@@ -2362,7 +2418,184 @@
           out.push('<p>' + formatInline(para.join(' ')) + '</p>');
         }
 
-        return { html: out.join('\n'), headings: headings };
+        return { html: out.join('\n'), headings: headings, allHeadings: opts._allHeadings || [] };
+      }
+
+      function getPartConfig(pid, part) {
+        if (pid === 'P-001') {
+          if (part.indexOf('요크') === 0) {
+            return {
+              max: 8, unit: '단', match: /Step\s*1/,
+              guide: function (r) {
+                if (r === 0) return '준비: 1.75~2.0mm로 사슬 52코 원형 연결 (마커 1·13·27·39번) · + 눌러 1단 시작';
+                if (r >= 1 && r <= 7) return '[' + r + '단 RS 원통] 네 모서리 마커 코마다 짧 3 늘림 → 단 끝 총 ' + (52 + r * 8) + '코';
+                if (r === 8) return '[8단 진동 분리] 뒤모서리 새 실 → 뒤29 + 사슬1(소매25 건너뜀) + 앞29 + 사슬1 = 60코';
+                return '요크·진동 분리 8단 완료 → [스커트 (9~14단)] 칩을 눌러 이어가세요.';
+              }
+            };
+          }
+          if (part.indexOf('스커트') === 0) {
+            var skFormulas = [
+              '',
+              '[9단 · 스커트1] 사슬2 기둥코 → [한길긴 4, 한길긴 2코 늘림] × 12 = 72코 (18cm)',
+              '[10단 · 스커트2] [한길긴 2, 늘림, 한길긴 3] × 12 = 84코 (21cm)',
+              '[11단 · 스커트3] [한길긴 6, 한길긴 2코 늘림] × 12 = 96코 (24cm)',
+              '[12단 · 스커트4] [한길긴 3, 늘림, 한길긴 4] × 12 = 108코 (미디 종료점)',
+              '[13단 · 스커트5] [한길긴 8, 한길긴 2코 늘림] × 12 = 120코 (5단 롱 종료점)',
+              '[14단 · 스커트6] 풀플레어 [한길긴4, 늘림, 한길긴5]×12 (132코) 또는 평단 120코'
+            ];
+            return {
+              max: 6, unit: '단', match: /Step\s*4/,
+              guide: function (r) {
+                if (r === 0) return '준비: 뒤집지 않고 RS 그대로 사슬 2 기둥코 시작 · + 눌러 스커트 1단(전체 9단)';
+                if (r >= 1 && r <= 6) return skFormulas[r];
+                return '스커트 완료 → [피코 · 조개단] 칩을 눌러 마감 단계로 이동하세요.';
+              }
+            };
+          }
+          return {
+            max: 4, unit: '단계', match: /Step\s*5/,
+            guide: function (r) {
+              if (r === 0) return '준비: 스커트 끝에서 뒤집지 않고 조개무늬 시작 · + 눌러 1단계';
+              if (r === 1) return '[1단계 밑단 조개] [짧1, 1코 건너뜀, 한길긴3, 1코 건너뜀] × 30회(120코) 또는 33회(132코)';
+              if (r === 2) return '[2단계 왼진동] 1단 24코([짧4, 줄임]×4 포함) → 2단 [짧2, 피코]×12';
+              if (r === 3) return '[3단계 오른진동] 1단 24코 → 2단 [짧2, 피코]×12 (가디건 세트 시 피코 생략 가능)';
+              if (r === 4) return '[4단계 목 피코] 기초사슬에 [짧2, 피코] × 26회 (52코) → 실 정리 후 완성!';
+              return '원피스 전 공정 완성!';
+            }
+          };
+        }
+
+        if (pid === 'P-002') {
+          if (part.indexOf('요크') === 0) {
+            return {
+              max: 21, unit: '단', match: /Step\s*1/,
+              guide: function (r) {
+                if (r === 0) return '준비: 1.5mm 대바늘로 65코 느슨하게 코잡기(스냅·단추형 기준) · + 눌러 1단';
+                if (r === 1 || r === 3) return '[' + r + '단 WS 안면] 전 코 안뜨기 (65코)';
+                if (r === 2) return '[2단 RS 겉면] 전 코 겉뜨기 (65코)';
+                if (r === 4) return '[4단 RS 늘림1] k5, [M1, k6] × 9회, M1, k6 → 75코 (+10코)';
+                if (r === 5 || r === 7) return '[' + r + '단 WS 안면] 전 코 안뜨기 (75코)';
+                if (r === 6) return '[6단 RS 겉면] 전 코 겉뜨기 (75코 · 도트 배색 가능단)';
+                if (r === 8) return '[8단 RS 늘림2] k4, [M1, k6] × 11회, M1, k5 → 87코 (+12코)';
+                if (r === 9) return '[9단 WS 안면] 전 코 안뜨기 (87코 · 요크 완료)';
+                if (r === 10) return '[10단 RS 소매분리] 앞11 + (소매20 별실·감아코14) + 뒤25 + (소매20 별실·감아코14) + 앞11 = 75코';
+                if (r >= 11 && r <= 17) return '[' + r + '단 ' + (r % 2 === 1 ? 'WS 안뜨기' : 'RS 겉뜨기') + '] 몸판 75코 메리야스 평단 (' + (r - 10) + '/7단째)';
+                if (r >= 18 && r <= 21) return '[' + r + '단 ' + (r % 2 === 0 ? 'RS k1,[p1,k1]×37' : 'WS p1,[k1,p1]×37') + '] 1.5mm 유지 고무단 (' + (r - 17) + '/4단째)' + (r === 21 ? ' → 다음 RS 느슨히 코막음' : '');
+                return '몸판 21단 완료 → [왼소매 (13단)] 칩을 눌러 소매로 이동하세요.';
+              }
+            };
+          }
+          if (part.indexOf('소매') !== -1) {
+            var sName = part.indexOf('왼') === 0 ? '왼소매' : '오른소매';
+            return {
+              max: 13, unit: '단', match: /Step\s*4/,
+              guide: function (r) {
+                if (r === 0) return '준비(' + sName + '): 별실 20코 이동 + 겨드랑이 감아코 중앙 새 실 연결 · + 눌러 1단';
+                if (r === 1) return '[' + sName + ' 1단] 코줍기: 감아코7 + 틈ktbl1 + 소매20 + 틈ktbl1 + 감아코7 = 36코';
+                if (r === 2) return '[' + sName + ' 2단 · 줄임1] k6, K2tog, k20, SSK, k6 → 34코';
+                if (r === 3) return '[' + sName + ' 3단] 34코 전 코 겉뜨기';
+                if (r === 4) return '[' + sName + ' 4단 · 줄임2] k1, K2tog, k28, SSK, k1 → 32코 (6.4cm)';
+                if (r >= 5 && r <= 10) return '[' + sName + ' ' + r + '단] 32코 전 코 겉뜨기 평단 (' + (r - 4) + '/6단째)';
+                if (r >= 11 && r <= 13) return '[' + sName + ' ' + r + '단] 1.5mm 유지 [k1, p1]×16 고무단 (' + (r - 10) + '/3단째)' + (r === 13 ? ' → 느슨히 코막음' : '');
+                return sName + ' 13단 코막음 완료!';
+              }
+            };
+          }
+          return {
+            max: 7, unit: '단계', match: /Step\s*5/,
+            guide: function (r) {
+              if (r === 0) return '준비: 앞단 가장자리 21단에서 15코 고르게 코줍기 · + 눌러 1단계';
+              if (r >= 1 && r <= 3) return '[왼쪽 밴드 ' + r + '단] 15코 1코 고무단 (' + (r % 2 === 1 ? 'WS p1,[k1,p1]×7' : 'RS k1,[p1,k1]×7') + ')' + (r === 3 ? ' → 코막음' : '');
+              if (r >= 4 && r <= 6) return '[오른쪽 밴드 ' + (r - 3) + '단] 15코 평고무단(스냅+고정리본형 기준)' + (r === 6 ? ' → 코막음' : '');
+              if (r === 7) return '[목 마감] 코바늘 1.5mm 56코: 짧2, [피코, 짧2]×27 + 4mm 투명스냅 & 3mm 리본 부착!';
+              return '가디건 전 공정 완성!';
+            }
+          };
+        }
+
+        if (pid === 'P-003') {
+          if (part.indexOf('소매') !== -1) {
+            var tsName = part.indexOf('왼') === 0 ? '왼소매' : '오른소매';
+            return {
+              max: 3, unit: '단', match: /Step\s*5/,
+              guide: function (r) {
+                if (r === 0) return '준비(' + tsName + '): 겨드랑이 사슬 코에 바탕색 실 연결 · + 눌러 1단';
+                if (r === 1) return '[' + tsName + ' 1단] 바탕색: 겨드랑이1 + 틈1 + 소매25 + 틈1 = 28코 (7.0cm)';
+                if (r === 2) return '[' + tsName + ' 2단] 바탕색 짧은뜨기 28코';
+                if (r === 3) return '[' + tsName + ' 3단] 배색실 교체: 짧은뜨기 28코 후 마감 (+ 목 테두리 52코)';
+                return tsName + ' 3단 완성!';
+              }
+            };
+          }
+          return {
+            max: 12, unit: '단', match: /Step\s*1/,
+            guide: function (r) {
+              if (r === 0) return '준비: 1.75~2.0mm로 기초사슬 52코 원형 연결 · + 눌러 1단';
+              if (r >= 1 && r <= 7) return '[' + r + '단 RS 원통] 네 모서리 마커마다 짧 3 늘림 → 단 끝 ' + (52 + r * 8) + '코';
+              if (r === 8) return '[8단 진동 분리] 뒤29 + 사슬1(소매25 건너뜀) + 앞29 + 사슬1 = 60코';
+              if (r === 9 || r === 10) return '[' + r + '단 몸판] 바탕색 짧은뜨기 60코 일자 원통';
+              if (r === 11) return '[11단 밑단] 크롭(2.5cm) 종료 시 배색 60코 마감 / 기본핏은 바탕색 유지';
+              if (r === 12) return '[12단 밑단] 기본핏(2.75cm) 배색 짧은뜨기 60코 마감 → 소매 칩으로 이동';
+              return '몸판 완료 → [왼소매 (3단)] 칩을 눌러 소매로 이동하세요.';
+            }
+          };
+        }
+
+        if (pid === 'P-004') {
+          if (part.indexOf('오른다리') === 0) {
+            return {
+              max: 16, unit: '단', match: /오른다리/,
+              guide: function (r) {
+                if (r === 0) return '준비(오른다리): 38~74번(37코) 별실 보류 · + 눌러 다리 1단(=도안 15단)';
+                if (r === 1) return '[다리1단 · 15단 RS] 1~37번 겉뜨기 + 끝 감아코 1코 추가 = 38코';
+                if (r >= 2 && r <= 12) return '[다리' + r + '단 · ' + (r + 14) + '단 ' + ((r + 14) % 2 === 0 ? 'WS 안뜨기' : 'RS 겉뜨기') + '] 바탕색 38코 메리야스';
+                if (r === 13) return '[다리13단 · 27단 RS] 안감색 교체 후 38코 전 코 겉뜨기 (배색 점선 방지단)';
+                if (r === 14) return '[다리14단 · 28단 WS] 안감색 38코 전 코 겉뜨기 (겉면에 안뜨기 줄 생성)';
+                if (r === 15) return '[다리15단 · 29단 RS] 안감색 38코 전 코 안뜨기';
+                if (r === 16) return '[다리16단 · 30단 WS] 안감색 38코 전 코 겉뜨기 → 다음 RS 느슨히 코막음!';
+                return '오른다리 완료 → [왼다리 (15~30단)] 칩을 눌러 이어가세요.';
+              }
+            };
+          }
+          if (part.indexOf('왼다리') === 0) {
+            return {
+              max: 16, unit: '단', match: /왼다리/,
+              guide: function (r) {
+                if (r === 0) return '준비(왼다리): 별실 38~74번 이동, 38번 앞 새 실 연결 · + 눌러 다리 1단(=15단)';
+                if (r === 1) return '[다리1단 · 15단 RS] 감아코 1코 먼저 추가 + 38~74번 겉뜨기 = 38코';
+                if (r >= 2 && r <= 12) return '[다리' + r + '단 · ' + (r + 14) + '단 ' + ((r + 14) % 2 === 0 ? 'WS 안뜨기' : 'RS 겉뜨기') + '] 바탕색 38코 메리야스';
+                if (r === 13) return '[다리13단 · 27단 RS] 안감색 교체 후 38코 전 코 겉뜨기 (점선 방지단)';
+                if (r === 14) return '[다리14단 · 28단 WS] 안감색 38코 전 코 겉뜨기';
+                if (r === 15) return '[다리15단 · 29단 RS] 안감색 38코 전 코 안뜨기';
+                if (r === 16) return '[다리16단 · 30단 WS] 안감색 38코 전 코 겉뜨기 → 코막음 후 펼친 자수 & 매트리스 잇기!';
+                return '양쪽 다리 완료 → Step A-6 펼친 상태 머스타드 자수 & 매트리스 잇기!';
+              }
+            };
+          }
+          return {
+            max: 14, unit: '단', match: /Step\s*A-1/,
+            guide: function (r) {
+              if (r === 0) return '준비: 1.5mm로 66코 코잡기(본판64+시접2) · + 눌러 1단';
+              if (r >= 1 && r <= 4) return '[' + r + '단 ' + (r % 2 === 1 ? 'WS' : 'RS') + '] 66코 1코 고무단 (' + (r % 2 === 1 ? 'p1,[p1,k1]×32,p1' : 'k1,[k1,p1]×32,k1') + ')';
+              if (r === 5) return '[5단 RS 늘림+경사] k1,[k4,M1L,k4]×8,k1 = 74코 → 직후 Step A-3 뒤중심 경사 4회 진행!';
+              if (r === 6) return '[6단 WS] 74코 안뜨기 (남은 경사 DS 2개 두 다리 합쳐 정리)';
+              if (r >= 7 && r <= 14) return '[' + r + '단 ' + (r % 2 === 1 ? 'RS 겉뜨기' : 'WS 안뜨기') + '] 74코 메리야스 평단' + (r === 14 ? ' (앞 밑위 2.0cm 완료)' : '');
+              return '밑위 14단 완료 → [오른다리 (15~30단)] 칩을 눌러 다리 분리로 이동하세요.';
+            }
+          };
+        }
+
+        return { max: 20, unit: '단', match: null, guide: function (r) { return '현재 ' + r + '단 진행 중'; } };
+      }
+
+      function updateCounterGuideBar(pid, activePart, curCnt) {
+        var cfg = getPartConfig(pid, activePart);
+        var shortPart = activePart.replace(/\s*\(.+\)$/, '');
+        document.getElementById('cnt-value').textContent = curCnt + cfg.unit;
+        document.getElementById('counter-guide-bar').innerHTML =
+          '<span class="guide-part-badge">' + escapeHtml(shortPart) + ' · ' + curCnt + ' / ' + cfg.max + cfg.unit + '</span>' +
+          '<span>' + escapeHtml(cfg.guide(curCnt)) + '</span>';
       }
 
       function parsePatternsFromBundle(files) {
@@ -2501,7 +2734,18 @@
         }).join('');
       }
 
-      function renderActivePattern() {
+      function scrollToHeadingEl(el) {
+        if (!el) return;
+        var topBar = window.innerWidth <= 960
+          ? document.getElementById('reader-mobile-top')
+          : document.getElementById('masthead');
+        var counterBar = document.querySelector('.counter-strip');
+        var offset = ((topBar && topBar.offsetHeight) || 56) + ((counterBar && counterBar.offsetHeight) || 96) + 18;
+        var targetY = Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - offset));
+        window.scrollTo(0, targetY);
+      }
+
+      function renderActivePattern(scrollToPart) {
         var p = parsedPatterns.find(function (x) { return x.id === userState.selectedPatternId; }) || parsedPatterns[0];
         if (!p) return;
         userState.selectedPatternId = p.id;
@@ -2509,13 +2753,16 @@
         userState.selectedPartByPattern[p.id] = activePart;
         var cKey = p.id + '::' + activePart;
         var curCnt = userState.counters[cKey] || 0;
+        var cfg = getPartConfig(p.id, activePart);
 
         document.getElementById('reader-top-title').textContent = p.id + ' · ' + p.title;
-        document.getElementById('cnt-value').textContent = curCnt + '단';
+        updateCounterGuideBar(p.id, activePart, curCnt);
 
         document.getElementById('part-selector').innerHTML = p.parts.map(function (pt) {
+          var ptCfg = getPartConfig(p.id, pt);
           var ptCnt = userState.counters[p.id + '::' + pt] || 0;
-          var label = ptCnt > 0 ? (pt + ' · ' + ptCnt + '단') : pt;
+          var shortLabel = pt.replace(/\s*\(.+\)$/, '');
+          var label = shortLabel + ' (' + ptCnt + '/' + ptCfg.max + ')';
           return '<button type="button" class="part-pill' + (pt === activePart ? ' active' : '') + '" data-select-part="' + escapeHtml(pt) + '">' + escapeHtml(label) + '</button>';
         }).join('');
 
@@ -2525,17 +2772,38 @@
               '<span class="eyebrow" style="color:var(--accent);">' + escapeHtml(p.id + ' · ' + p.version) + '</span>' +
               '<span class="meta-chip">' + escapeHtml(p.craft) + '</span>' +
             '</div>' +
-            '<button type="button" class="cnt-reset" id="reset-steps-btn">단계 체크 초기화</button>' +
+            '<button type="button" class="cnt-reset" id="reset-steps-btn">' + escapeHtml(activePart.replace(/\s*\(.+\)$/, '')) + ' 체크 초기화</button>' +
           '</div>' +
           '<h1 class="article-h1">' + escapeHtml(p.title) + '</h1>' +
-          '<div style="font-size:13px;color:var(--ink-muted);">번호 단계나 단별 표를 탭하면 완료 표시가 저장되며, 약어 칩을 누르면 뜨는 법이 열립니다.</div>';
+          '<div style="font-size:13px;color:var(--ink-muted);">상단 부위 칩을 누르면 해당 구간으로 바로 이동하며, 소매·다리 양쪽의 단수와 체크가 각각 따로 저장됩니다.</div>';
 
-        var rendered = renderMarkdown(p.md, { stripH1: true, checkPrefix: p.id });
+        var rendered = renderMarkdown(p.md, { stripH1: true, checkPrefix: cKey });
         document.getElementById('pattern-prose').innerHTML = rendered.html;
 
+        var matchedHeading = null;
+        if (cfg.match && rendered.allHeadings) {
+          matchedHeading = rendered.allHeadings.find(function (h) { return cfg.match.test(h.raw); });
+        }
+
         document.getElementById('step-jump-tabs').innerHTML = rendered.headings.map(function (h, idx) {
-          return '<button type="button" class="doc-tab-link' + (idx === 0 ? ' active' : '') + '" data-jump-id="' + h.id + '">' + escapeHtml(h.label) + '</button>';
+          var isAct = matchedHeading ? (h.id === matchedHeading.h2Id) : (idx === 0);
+          return '<button type="button" class="doc-tab-link' + (isAct ? ' active' : '') + '" data-jump-id="' + h.id + '">' + escapeHtml(h.label) + '</button>';
         }).join('');
+
+        if (matchedHeading) {
+          var targetEl = document.getElementById(matchedHeading.id);
+          if (targetEl) {
+            var badge = document.createElement('span');
+            badge.className = 'part-focus-badge';
+            badge.textContent = '현재 선택: ' + activePart.replace(/\s*\(.+\)$/, '');
+            targetEl.appendChild(badge);
+            if (scrollToPart) {
+              setTimeout(function () {
+                scrollToHeadingEl(targetEl);
+              }, 30);
+            }
+          }
+        }
 
         var idx = parsedPatterns.indexOf(p);
         var prevP = idx > 0 ? parsedPatterns[idx - 1] : null;
@@ -2884,10 +3152,12 @@
 
         var partBtn = t.closest('[data-select-part]');
         if (partBtn) {
-          userState.selectedPartByPattern[userState.selectedPatternId] = partBtn.getAttribute('data-select-part');
+          var chosenPart = partBtn.getAttribute('data-select-part');
+          userState.selectedPartByPattern[userState.selectedPatternId] = chosenPart;
           saveState();
-          renderActivePattern();
+          renderActivePattern(true);
           renderPatternShelf();
+          showToast(chosenPart.replace(/\s*\(.+\)$/, '') + ' 구간으로 이동했습니다');
           return;
         }
 
@@ -2902,12 +3172,13 @@
           else cur = 0;
           userState.counters[ck] = cur;
           saveState();
-          document.getElementById('cnt-value').textContent = cur + '단';
+          updateCounterGuideBar(p.id, pt, cur);
           renderPatternShelf();
           document.querySelectorAll('[data-select-part]').forEach(function (el) {
             var name = el.getAttribute('data-select-part');
+            var pCfg = getPartConfig(p.id, name);
             var c = userState.counters[p.id + '::' + name] || 0;
-            el.textContent = c > 0 ? (name + ' · ' + c + '단') : name;
+            el.textContent = name.replace(/\s*\(.+\)$/, '') + ' (' + c + '/' + pCfg.max + ')';
           });
           return;
         }
@@ -2915,7 +3186,7 @@
         var jumpSec = t.closest('[data-jump-id]');
         if (jumpSec) {
           var secEl = document.getElementById(jumpSec.getAttribute('data-jump-id'));
-          if (secEl) secEl.scrollIntoView({ behavior: prefs.theme === 'eink' ? 'auto' : 'smooth', block: 'start' });
+          scrollToHeadingEl(secEl);
           document.querySelectorAll('.doc-tab-link').forEach(function (b) { b.classList.toggle('active', b === jumpSec); });
           return;
         }
@@ -2940,14 +3211,16 @@
         }
 
         if (t.closest('#reset-steps-btn')) {
-          var pid = userState.selectedPatternId + ':';
+          var curP = parsedPatterns.find(function (x) { return x.id === userState.selectedPatternId; });
+          var curPt = curP ? (userState.selectedPartByPattern[curP.id] || curP.parts[0]) : '';
+          var prefix = userState.selectedPatternId + '::' + curPt + ':';
           Object.keys(userState.checkedSteps).forEach(function (k) {
-            if (k.indexOf(pid) === 0) delete userState.checkedSteps[k];
+            if (k.indexOf(prefix) === 0) delete userState.checkedSteps[k];
           });
           saveState();
-          renderActivePattern();
+          renderActivePattern(false);
           renderPatternShelf();
-          showToast('이 도안의 단계 체크를 초기화했습니다');
+          showToast('현재 부위 단계 체크를 초기화했습니다');
           return;
         }
 
