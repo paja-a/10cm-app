@@ -1182,6 +1182,309 @@
       min-width: 0;
     }
 
+    /* Real Cropped Yarn Pair & Photo Locator */
+    .yarn-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .yarn-crop-chip {
+      border: 1px solid var(--card-border);
+      background: var(--bg);
+      box-shadow: none;
+      border-radius: var(--r-md);
+      padding: 8px 9px;
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 9px;
+      align-items: center;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      min-width: 0;
+    }
+    .yarn-crop-chip:hover {
+      border-color: var(--accent);
+      background: var(--elevated);
+    }
+    body[data-theme="eink"] .yarn-crop-chip {
+      background: #FFFFFF;
+      border: 1.25px solid #000000;
+    }
+
+    .yarn-crop-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--r-sm);
+      object-fit: cover;
+      border: 1px solid var(--rule-strong);
+      background: var(--tint);
+      display: block;
+      flex-shrink: 0;
+    }
+    body[data-theme="eink"] .yarn-crop-thumb {
+      border: 1.25px solid #000000;
+    }
+
+    .yarn-crop-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .yarn-crop-role {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.0252em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .yarn-crop-name {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .yarn-crop-slot {
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .yarn-alt-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .yarn-mini-pill {
+      border: 1px solid var(--card-border);
+      background: var(--bg);
+      color: var(--ink-body);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 3px 8px;
+      border-radius: var(--r-full);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .yarn-mini-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    body[data-theme="eink"] .yarn-mini-pill {
+      background: #FFFFFF;
+      color: #000000;
+      border: 1px solid #000000;
+    }
+
+    /* Stash Photo Index Grid */
+    .photo-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .photo-index-card {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      box-shadow: none;
+      border-radius: var(--r-lg);
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    body[data-theme="eink"] .photo-index-card {
+      border: 1.25px solid #000000;
+    }
+
+    .photo-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .photo-slot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .photo-slot-btn {
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      box-shadow: none;
+      border-radius: var(--r-md);
+      padding: 6px 8px;
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+    }
+    .photo-slot-btn:hover,
+    .photo-slot-btn.active-slot {
+      border-color: var(--accent);
+      background: var(--elevated);
+    }
+    body[data-theme="eink"] .photo-slot-btn {
+      background: #FFFFFF;
+      border: 1px solid #666666;
+    }
+    body[data-theme="eink"] .photo-slot-btn.active-slot {
+      border: 2px solid #000000;
+    }
+
+    .slot-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: var(--r-full);
+      background: var(--tint);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin-right: 5px;
+    }
+    .photo-slot-btn.active-slot .slot-num-badge {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    body[data-theme="eink"] .slot-num-badge {
+      background: #FFFFFF;
+      color: #000000;
+      border: 1px solid #000000;
+    }
+    body[data-theme="eink"] .photo-slot-btn.active-slot .slot-num-badge {
+      background: #000000;
+      color: #FFFFFF;
+    }
+
+    /* Full-Photo Bounding-Box Locator Modal */
+    .modal-sheet.locator-wide {
+      width: min(520px, 100%);
+      max-height: min(86dvh, 760px);
+      overflow-y: auto;
+    }
+
+    .locator-stage {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-md);
+      padding: 10px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .locator-img-frame {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    .locator-img-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--r-sm);
+    }
+
+    .locator-box {
+      position: absolute;
+      border: 2.5px solid var(--accent);
+      outline: 2px solid #FFFFFF;
+      border-radius: var(--r-sm);
+      pointer-events: none;
+      z-index: 3;
+    }
+    body[data-theme="eink"] .locator-box {
+      border: 3px solid #000000;
+      outline: 2px solid #FFFFFF;
+    }
+
+    .locator-tag {
+      position: absolute;
+      left: 50%;
+      top: -24px;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1.5px solid #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: var(--r-full);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .locator-box.tag-bottom .locator-tag {
+      top: auto;
+      bottom: -24px;
+    }
+    body[data-theme="eink"] .locator-tag {
+      background: #000000;
+      color: #FFFFFF;
+      border: 1.5px solid #FFFFFF;
+    }
+
+    .locator-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 22px;
+      height: 22px;
+      border-radius: var(--r-full);
+      border: 1.5px solid #FFFFFF;
+      background: rgba(23, 22, 20, 0.78);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      z-index: 2;
+      font-variant-numeric: tabular-nums;
+    }
+    body[data-theme="eink"] .locator-pin {
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5px solid #000000;
+    }
+
     .set-meta-lines {
       display: flex;
       flex-direction: column;
@@ -1743,7 +2046,8 @@
           "title title"
           "details details";
       }
-      .set-grid {
+      .set-grid,
+      .photo-card-grid {
         grid-template-columns: minmax(0, 1fr);
       }
       .set-card-head {
@@ -1829,6 +2133,12 @@
         border-radius: 12px 12px 0 0;
         border-bottom: 0;
         padding: 18px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .yarn-pair-grid {
+        grid-template-columns: minmax(0, 1fr);
       }
     }
   </style>
@@ -1951,16 +2261,16 @@
         <div>
           <div class="eyebrow">Lookbook &amp; Fit Spec</div>
           <h1 class="folio-h1">코디 배색 · 포리 치수표</h1>
-          <p class="folio-sub">확정된 파스텔 옷장 5선과 캐주얼 데님 조합, 포리 7.0cm 실측 기준표입니다.</p>
+          <p class="folio-sub">실 사진 썸네일을 누르면 원본 사진에서 몇 번째 통·볼인지 표시해 줍니다.</p>
         </div>
       </header>
 
       <details class="folio-note">
-        <summary>손염색실 배색 통제 3원칙 &amp; 미니 행거 진열 공식</summary>
+        <summary>손염색실 배색 통제 3원칙 &amp; 가디건 미니멀 여밈 규격</summary>
         <div class="folio-note-body">
-          <p><strong>1세트 1포인트 원칙:</strong> 한 세트 안에서 손염색실은 원피스 또는 가디건 중 한 벌에만 쓰고, 나머지 한 벌과 피코·조개 테두리는 아이보리·크림·오트밀 단색으로 정돈합니다.</p>
-          <p><strong>여밈 통일 규격:</strong> 가디건은 65코 평고무단(0.6cm 겹침) + 안쪽 4~5mm 투명 스냅 1쌍 + 겉면 고정 3mm 새틴 나비리본으로 통일해 목 들뜸을 막습니다.</p>
-          <p style="margin-bottom:0;"><strong>보관 주의:</strong> 1.5mm 편물을 미니 옷걸이에 하루 이상 걸어두면 어깨 코가 늘어나므로 촬영 직전에만 거세요.</p>
+          <p><strong>1세트 1포인트 원칙:</strong> 한 세트 안에서 손염색실은 한 벌에만 쓰고, 나머지 한 벌과 피코·조개 테두리는 아이보리·크림·오트밀 단색으로 정돈합니다.</p>
+          <p><strong>여밈 미니멀 규격:</strong> 가디건은 65코 평고무단(0.6cm 겹침) + 안쪽 4~5mm 투명 스냅 1쌍 단독 부착(겉면 리본 생략 기본 / 선택 부착)으로 깔끔하게 마감합니다.</p>
+          <p style="margin-bottom:0;"><strong>실 사진 교체:</strong> 나중에 실을 정리해 새로 찍으시면 사진만 보내주셔도 새 위치 기준으로 바로 업데이트됩니다.</p>
         </div>
       </details>
 
@@ -1981,16 +2291,16 @@
         <div>
           <div class="eyebrow">Yarn Cart &amp; Inventory</div>
           <h1 class="folio-h1">손염색실 쇼핑 · 보유 실 DB</h1>
-          <p class="folio-sub">6개 샵 전수 선별 위시리스트 장바구니 계산기와 스튜디오 보유 콘사·모헤어 목록입니다.</p>
+          <p class="folio-sub">6개 샵 선별 장바구니 계산기와 사진 기준 보유 실 위치 찾기 목록입니다.</p>
         </div>
       </header>
 
       <div class="sub-toolbar">
         <div class="seg-strip" id="yarn-sub-tabs">
           <button type="button" data-yarn-tab="shop" class="active">쇼핑 위시리스트</button>
-          <button type="button" data-yarn-tab="stash">보유 원사 · 부자재</button>
+          <button type="button" data-yarn-tab="stash">보유 원사 · 사진 찾기</button>
         </div>
-        <input type="search" class="search-input" id="stash-search" placeholder="실·컬러 검색 (예: 모헤어, 데님)" style="display:none;" />
+        <input type="search" class="search-input" id="stash-search" placeholder="실·번호 검색 (예: 58, 모헤어, 데님)" style="display:none;" />
       </div>
 
       <section id="yarn-shop-section">
@@ -2003,6 +2313,17 @@
       </section>
 
       <section id="yarn-stash-section" style="display:none;">
+        <details class="folio-note">
+          <summary>보유 실 사진 새로 찍어 교체하는 법</summary>
+          <div class="folio-note-body">
+            <p style="margin-bottom:0;">아래 목록은 보내주신 실 사진(<code>IMG_2700</code>~<code>IMG_2712</code>) 기준으로 크롭·번호 매핑되어 있습니다. 나중에 실을 정리해 다시 찍으시면 채팅에 새 사진만 보내주세요 — <code>specs/yarn-photos/yarn-catalog.json</code> 좌표만 갱신해 세트 카드와 전체 목록이 한 번에 교체됩니다.</p>
+          </div>
+        </details>
+        <div id="stash-photo-explorer"></div>
+        <div class="section-divider-head">
+          <h2 class="section-h2">원사 · 바늘 · 부자재 마스터 시트</h2>
+          <span class="rail-count">specs/materials-db.md</span>
+        </div>
         <div class="prose" id="stash-prose-container"></div>
       </section>
     </div>
@@ -2085,10 +2406,11 @@
       var REPO_NAME = '10cm';
       var REPO_BRANCH = 'main';
 
-      var LS_PREFS = 'pori_studio_prefs_v1';
-      var LS_STATE = 'pori_studio_state_v1';
-      var LS_CACHE = 'pori_studio_cache_v1';
-      var LS_PAT   = 'pori_studio_pat_v1';
+      var LS_PREFS   = 'pori_studio_prefs_v1';
+      var LS_STATE   = 'pori_studio_state_v1';
+      var LS_CACHE   = 'pori_studio_cache_v1';
+      var LS_VISUALS = 'pori_studio_visuals_v1';
+      var LS_PAT     = 'pori_studio_pat_v1';
 
       var STITCH_GLOSSARY = {
         'M1L': { title: 'M1L · 왼코 늘리기 (+1코)', desc: '두 코 사이 가로실을 바늘로 앞에서 뒤로 걸어 올린 뒤, 뒤쪽 고리를 꼬아 겉뜨기합니다. 구멍 없이 왼쪽으로 기우는 늘림코입니다.' },
@@ -2103,6 +2425,7 @@
         '감아코': { title: '감아코 코잡기 (Backward Loop CO)', desc: '검지나 엄지에 실 고리를 만들어 오른바늘 끝에 바로 걸어 새 코를 추가합니다 (겨드랑이·가랑이 시접용).' },
         '독일식 꼬아코잡기': { title: '독일식 꼬아코잡기 (German Twisted CO)', desc: '일반 손가락걸어코잡기보다 고리를 한 번 더 비틀어 잡는 고탄성 코잡기입니다. 13.5cm 엉덩이를 통과해야 하는 원통 바지 허리단에 필수입니다.' },
         '피코': { title: '사슬 3 피코 뜨기', desc: '짧은뜨기 직후 사슬 3코를 뜨고, 방금 뜬 짧은뜨기의 앞반코와 아래 다리 1가닥에 바늘을 넣어 한 번에 빼뜨기합니다.' },
+        '조개 21개': { title: '조개무늬 밑단 마감 (4코 1무늬 × 21회 = 84코)', desc: '[짧은뜨기 1 → 1코 건너뜀 → 다음 코에 한길긴뜨기 3 → 1코 건너뜀]을 21회 반복해 84코 둘레를 물결 프릴로 마감합니다.' },
         '짧 3코 늘림': { title: '모서리 짧은뜨기 3코 늘림 (+2코)', desc: '래글런 모서리 마커 코 한 코에 짧은뜨기 3코를 넣고, 가운데(2번째) 코에 마커를 옮겨 답니다.' },
         '2코 모아 짧': { title: '2코 모아 짧은뜨기 (sc2tog, -1코)', desc: '연속된 두 코에서 각각 실을 끌어올려(바늘에 고리 3개) 실을 감아 한 번에 통과시킵니다.' },
         '한길긴 2코 늘림': { title: '한길긴뜨기 2코 늘림 (dc inc, +1코)', desc: '같은 코에 한길긴뜨기 2코를 넣어 스커트 폭을 자연스럽게 넓힙니다.' }
@@ -2115,12 +2438,13 @@
         selectedPartByPattern: {},
         counters: {},
         checkedSteps: {},
-        setStatuses: { 'Set 01': 1 },
+        setStatuses: { 'Set 01': 1, 'Set 06': 1 },
         cart: {},
         shopFilter: 'all'
       });
 
       var studioData = null;
+      var visualDb = loadJSON(LS_VISUALS, null);
       var parsedPatterns = [];
       var parsedWishItems = [];
 
@@ -2189,11 +2513,16 @@
         var treeRes = await fetch('https://api.github.com/repos/' + REPO_OWNER + '/' + REPO_NAME + '/git/trees/' + REPO_BRANCH + '?recursive=1', { headers: headers });
         if (!treeRes.ok) throw new Error('GitHub 응답 오류 (' + treeRes.status + ')');
         var treeJson = await treeRes.json();
-        var targets = (treeJson.tree || []).filter(function (item) {
+        var allItems = treeJson.tree || [];
+        var targets = allItems.filter(function (item) {
           return item.type === 'blob' && /\.md$/.test(item.path) &&
             /^(patterns\/ko\/|specs\/|insta-marketing\/|costing\/|tracker\.md)/.test(item.path);
         });
+        var visualEntry = allItems.find(function (item) {
+          return item.type === 'blob' && item.path === 'specs/yarn-visual-db.json';
+        });
         var files = {};
+        var fetchedVisualDb = null;
         await Promise.all(targets.map(async function (item) {
           var blobRes = await fetch(item.url, { headers: headers });
           if (!blobRes.ok) return;
@@ -2202,13 +2531,27 @@
           var arr = new Uint8Array(raw.length);
           for (var i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
           files[item.path] = new TextDecoder('utf-8').decode(arr);
-        }));
+        }).concat(visualEntry ? [
+          (async function () {
+            try {
+              var vRes = await fetch(visualEntry.url, { headers: headers });
+              if (!vRes.ok) return;
+              var vJson = await vRes.json();
+              var vRaw = atob((vJson.content || '').replace(/\s+/g, ''));
+              var vArr = new Uint8Array(vRaw.length);
+              for (var k = 0; k < vRaw.length; k++) vArr[k] = vRaw.charCodeAt(k);
+              fetchedVisualDb = JSON.parse(new TextDecoder('utf-8').decode(vArr));
+              try { localStorage.setItem(LS_VISUALS, JSON.stringify(fetchedVisualDb)); } catch (e) {}
+            } catch (e) {}
+          })()
+        ] : []));
         var bundle = {
           generatedAt: new Date().toISOString(),
           source: 'github-live',
           files: files
         };
         try { localStorage.setItem(LS_CACHE, JSON.stringify(bundle)); } catch (e) {}
+        if (fetchedVisualDb) bundle.visualDb = fetchedVisualDb;
         return bundle;
       }
 
@@ -2516,37 +2859,45 @@
             guide: function (r) {
               if (r === 0) return '준비: 앞단 가장자리 21단에서 15코 고르게 코줍기 · + 눌러 1단계';
               if (r >= 1 && r <= 3) return '[왼쪽 밴드 ' + r + '단] 15코 1코 고무단 (' + (r % 2 === 1 ? 'WS p1,[k1,p1]×7' : 'RS k1,[p1,k1]×7') + ')' + (r === 3 ? ' → 코막음' : '');
-              if (r >= 4 && r <= 6) return '[오른쪽 밴드 ' + (r - 3) + '단] 15코 평고무단(스냅+고정리본형 기준)' + (r === 6 ? ' → 코막음' : '');
-              if (r === 7) return '[목 마감] 코바늘 1.5mm 56코: 짧2, [피코, 짧2]×27 + 4mm 투명스냅 & 3mm 리본 부착!';
+              if (r >= 4 && r <= 6) return '[오른쪽 밴드 ' + (r - 3) + '단] 15코 단추구멍 없는 평고무단' + (r === 6 ? ' → 코막음' : '');
+              if (r === 7) return '[목 마감] 코바늘 1.5mm 56코: 짧2, [피코, 짧2]×27 + 안쪽 4mm 투명스냅 단독 부착!';
               return '가디건 전 공정 완성!';
             }
           };
         }
 
         if (pid === 'P-003') {
-          if (part.indexOf('소매') !== -1) {
-            var tsName = part.indexOf('왼') === 0 ? '왼소매' : '오른소매';
+          if (part.indexOf('크롭치마') === 0) {
             return {
-              max: 3, unit: '단', match: /Step\s*5/,
+              max: 3, unit: '단', match: /Step\s*4/,
               guide: function (r) {
-                if (r === 0) return '준비(' + tsName + '): 겨드랑이 사슬 코에 바탕색 실 연결 · + 눌러 1단';
-                if (r === 1) return '[' + tsName + ' 1단] 바탕색: 겨드랑이1 + 틈1 + 소매25 + 틈1 = 28코 (7.0cm)';
-                if (r === 2) return '[' + tsName + ' 2단] 바탕색 짧은뜨기 28코';
-                if (r === 3) return '[' + tsName + ' 3단] 배색실 교체: 짧은뜨기 28코 후 마감 (+ 목 테두리 52코)';
-                return tsName + ' 3단 완성!';
+                if (r === 0) return '준비: 뒤집지 않고 RS 그대로 사슬 2 기둥코 시작 · + 눌러 치마 1단(=도안 9단)';
+                if (r === 1) return '[치마1단 · 9단 RS] 사슬2 기둥코 → [한길긴 4, 한길긴 2코 늘림] × 12 = 72코 (18cm)';
+                if (r === 2) return '[치마2단 · 10단 RS] [한길긴 2, 한길긴 2코 늘림, 한길긴 3] × 12 = 84코 (21cm)';
+                if (r === 3) return '[조개단 · 11단 RS] 사슬1 → [짧1, 1코 건너뜀, 한길긴3, 1코 건너뜀] × 21회 (조개 21개 완성!)';
+                return '치마 2단 + 조개단 본판 완성 → [진동 · 목마감] 칩에서 피코 여부를 선택하세요.';
+              }
+            };
+          }
+          if (part.indexOf('진동') === 0) {
+            return {
+              max: 3, unit: '단계', match: /Step\s*6/,
+              guide: function (r) {
+                if (r === 0) return '준비: 하의·가디건 매칭에 따라 심플 마감(피코 생략) 또는 피코 마감 선택';
+                if (r === 1) return '[1단계 왼진동] 1단 24코([짧4, 줄임]×4 포함) 후 종료(심플) 또는 [짧2, 피코]×12';
+                if (r === 2) return '[2단계 오른진동] 1단 24코 후 종료(심플) 또는 [짧2, 피코]×12';
+                if (r === 3) return '[3단계 목 마감] 기초사슬 52코에 짧1씩(심플) 또는 [짧2, 피코]×26 (프릴) → 완성!';
+                return '조개단 플레어 크롭티 전 공정 완성!';
               }
             };
           }
           return {
-            max: 12, unit: '단', match: /Step\s*1/,
+            max: 8, unit: '단', match: /Step\s*1/,
             guide: function (r) {
-              if (r === 0) return '준비: 1.75~2.0mm로 기초사슬 52코 원형 연결 · + 눌러 1단';
-              if (r >= 1 && r <= 7) return '[' + r + '단 RS 원통] 네 모서리 마커마다 짧 3 늘림 → 단 끝 ' + (52 + r * 8) + '코';
-              if (r === 8) return '[8단 진동 분리] 뒤29 + 사슬1(소매25 건너뜀) + 앞29 + 사슬1 = 60코';
-              if (r === 9 || r === 10) return '[' + r + '단 몸판] 바탕색 짧은뜨기 60코 일자 원통';
-              if (r === 11) return '[11단 밑단] 크롭(2.5cm) 종료 시 배색 60코 마감 / 기본핏은 바탕색 유지';
-              if (r === 12) return '[12단 밑단] 기본핏(2.75cm) 배색 짧은뜨기 60코 마감 → 소매 칩으로 이동';
-              return '몸판 완료 → [왼소매 (3단)] 칩을 눌러 소매로 이동하세요.';
+              if (r === 0) return '준비: 1.75~2.0mm로 기초사슬 52코 원형 연결 (마커 1·13·27·39번) · + 눌러 1단';
+              if (r >= 1 && r <= 7) return '[' + r + '단 RS 원통] 네 모서리 마커마다 짧 3 늘림 → 단 끝 총 ' + (52 + r * 8) + '코';
+              if (r === 8) return '[8단 진동 분리] 뒤모서리 새 실 → 뒤29 + 사슬1(소매25 건너뜀) + 앞29 + 사슬1 = 60코';
+              return '요크·진동 분리 8단 완료 → [크롭치마 · 조개] 칩을 눌러 치마 2단+조개단으로 이동하세요.';
             }
           };
         }
@@ -2627,7 +2978,7 @@
           var parts = ['본판 · 요크'];
           if (id === 'P-001') parts = ['요크 (1~8단)', '스커트 (9~14단)', '피코 · 조개단'];
           else if (id === 'P-002') parts = ['요크 · 몸판', '왼소매 (13단)', '오른소매 (13단)', '앞밴드 · 목피코'];
-          else if (id === 'P-003') parts = ['요크 · 몸판', '왼소매 (3단)', '오른소매 (3단)'];
+          else if (id === 'P-003') parts = ['요크 (1~8단)', '크롭치마 · 조개 (9~11단)', '진동 · 목마감 (선택)'];
           else if (id === 'P-004') parts = ['허리 · 밑위 (1~13단)', '오른다리 (14~29단)', '왼다리 (14~29단)'];
           return {
             id: id,
@@ -2823,90 +3174,169 @@
           (nextP ? '<button type="button" class="pager-btn" data-open-pattern="' + nextP.id + '">' + escapeHtml(nextP.id + ' ' + nextP.title) + ' →</button>' : '<span></span>');
       }
 
+      function renderYarnCropChip(role, yarnId, fallbackName, fallbackSlot, fallbackHex) {
+        var y = visualDb && visualDb.yarns && visualDb.yarns[yarnId];
+        var name = y ? y.name : fallbackName;
+        var slotTxt = y ? (y.photoId + ' · ' + y.slot) : fallbackSlot;
+        var thumbHtml = (y && y.thumb)
+          ? '<img class="yarn-crop-thumb" src="' + y.thumb + '" alt="' + escapeHtml(name) + '" loading="lazy" />'
+          : '<span class="yarn-crop-thumb" style="background:' + fallbackHex + ';"></span>';
+        return '<button type="button" class="yarn-crop-chip" data-locate-yarn="' + escapeHtml(yarnId) + '">' +
+          thumbHtml +
+          '<span class="yarn-crop-meta">' +
+            '<span class="yarn-crop-role">' + escapeHtml(role) + ' · 위치보기 ›</span>' +
+            '<span class="yarn-crop-name">' + escapeHtml(name) + '</span>' +
+            '<span class="yarn-crop-slot">' + escapeHtml(slotTxt) + '</span>' +
+          '</span>' +
+        '</button>';
+      }
+
       function renderCoordiView() {
         var sets = [
           {
             code: 'Set 01',
-            name: '피치 밀크',
+            name: '피치 밀크 · 크롭티 투피스',
+            innerRole: '상의 (완성)',
+            innerYarnId: 'baby-pink',
+            innerFallbackName: '베이비 핑크 1합',
+            innerFallbackSlot: 'IMG_2702 · 정중앙 사각통',
             innerHex: '#F5C6D0',
+            outerRole: '아우터 (제작중)',
+            outerYarnId: 'mohair-ivory',
+            outerFallbackName: '아이보리 화이트 모헤어',
+            outerFallbackSlot: 'IMG_2710 · 맨 위 1번째 볼',
             outerHex: '#FAF7F0',
-            pairLabel: '베이비 핑크 원피스 × 아이보리 화이트 모헤어',
-            innerSpec: 'P-001 코바늘 원피스 · 램스울 1합 베이비 핑크 (IMG_2702 진행중)',
-            outerSpec: 'P-002 대바늘 가디건 · 아이보리 화이트 모헤어 (IMG_2710)',
-            trimSpec: '목 피코: 베이비 핑크 · 안쪽 4mm 투명스냅 + 3mm 새틴 리본',
-            patterns: ['P-001', 'P-002']
+            innerSpec: 'P-003 코바늘 크롭티 (v2.0) · 치마 2단 + 조개단 본판 완성! (피코 여부 미정)',
+            outerSpec: 'P-002 대바늘 가디건 · 아이보리 모헤어 현재 뜨는 중!',
+            trimSpec: '여밈: 안쪽 4~5mm 투명스냅 단독 부착 (겉면 리본 생략 기본 검토)',
+            extraYarns: [],
+            patterns: ['P-003', 'P-002']
           },
           {
             code: 'Set 02',
             name: '소다 레몬 · 포리 메인룩',
+            innerRole: '이너 원피스',
+            innerYarnId: 'sage-mint',
+            innerFallbackName: '미스티 세이지민트 1합',
+            innerFallbackSlot: 'IMG_2708 · 위에서 3번째 통',
             innerHex: '#BFE3D8',
+            outerRole: '아우터 가디건',
+            outerYarnId: 'mohair-lemon',
+            outerFallbackName: '레몬 버터 연노랑 모헤어',
+            outerFallbackSlot: 'IMG_2709 · 왼쪽 1번째 볼',
             outerHex: '#F6EBA8',
-            pairLabel: '미스티 세이지민트 원피스 × 레몬 버터 모헤어',
-            innerSpec: 'P-001 코바늘 원피스 · 미스티 세이지민트 1합 통실 (IMG_2708)',
+            innerSpec: 'P-001 코바늘 롱 원피스 · 미스티 세이지민트 1합 통실',
             outerSpec: 'P-002 대바늘 가디건 · 레몬 버터 연노랑 모헤어 (무구멍 신작)',
-            trimSpec: '목 피코: 미스티 세이지민트 · 포리 민트 헤어 대표 착샷 1순위',
+            trimSpec: '목 피코: 미스티 세이지민트 · 포리 민트 헤어 시그니처 착샷 1순위',
+            extraYarns: [],
             patterns: ['P-001', 'P-002']
           },
           {
             code: 'Set 03',
             name: '멜론 가든 (1-of-1)',
+            innerRole: '이너 원피스',
+            innerYarnId: 'watercolor-2712',
+            innerFallbackName: '연두·피치 수채화 손염색',
+            innerFallbackSlot: 'IMG_2712 · 단독 케이크 볼',
             innerHex: '#DCECCB',
+            outerRole: '아우터 가디건',
+            outerYarnId: 'mohair-oatmeal',
+            outerFallbackName: '오트밀 크림 베이지 모헤어',
+            outerFallbackSlot: 'IMG_2710 · 가운데 2번째 볼',
             outerHex: '#E8DEC8',
-            pairLabel: '연두·피치 수채화 손염색 × 오트밀 크림 모헤어',
-            innerSpec: 'P-001 코바늘 원피스 · 수채화 손염색 케이크 (IMG_2712)',
-            outerSpec: 'P-002 대바늘 가디건 · 오트밀 크림 베이지 모헤어 (IMG_2710)',
+            innerSpec: 'P-001 코바늘 원피스 · 수채화 손염색 케이크 (단 1벌 한정)',
+            outerSpec: 'P-002 대바늘 가디건 · 오트밀 크림 베이지 모헤어',
             trimSpec: '원피스 조개단·가디건 목피코 모두 퓨어 아이보리 단색 통일',
+            extraYarns: [
+              { id: 'pure-ivory', label: '배색실: 퓨어 아이보리 (IMG_2704·2번째)' }
+            ],
             patterns: ['P-001', 'P-002']
           },
           {
             code: 'Set 04',
             name: '프로스트 소라',
+            innerRole: '이너 원피스',
+            innerYarnId: 'ice-sky-58',
+            innerFallbackName: '#58 아이스 스카이블루',
+            innerFallbackSlot: 'IMG_2708 · 위에서 4번째 통',
             innerHex: '#BDD9EE',
+            outerRole: '아우터 가디건',
+            outerYarnId: 'mohair-silver',
+            outerFallbackName: '실버 아이스 그레이 모헤어',
+            outerFallbackSlot: 'IMG_2701 · 오른쪽 2번째 볼',
             outerHex: '#DDE1E6',
-            pairLabel: '#58 아이스 스카이블루 × 실버 아이스 그레이 모헤어',
-            innerSpec: 'P-001 코바늘 원피스 · #58 아이스 스카이블루 1합 (IMG_2708)',
-            outerSpec: 'P-002 대바늘 가디건 · 실버 아이스 그레이 모헤어 (IMG_2701)',
+            innerSpec: 'P-001 코바늘 원피스 · #58 아이스 스카이블루 1합 통실',
+            outerSpec: 'P-002 대바늘 가디건 · 실버 아이스 그레이 모헤어',
             trimSpec: '목 피코: #58 아이스블루 또는 퓨어 아이보리',
+            extraYarns: [],
             patterns: ['P-001', 'P-002']
           },
           {
             code: 'Set 05',
             name: '코튼 블루베리',
+            innerRole: '이너 원피스',
+            innerYarnId: 'pure-ivory',
+            innerFallbackName: '퓨어 아이보리 1합',
+            innerFallbackSlot: 'IMG_2704 · 위에서 2번째 통',
             innerHex: '#F9F6EE',
+            outerRole: '아우터 가디건',
+            outerYarnId: 'mohair-cornflower',
+            outerFallbackName: '더스티 콘플라워 블루 모헤어',
+            outerFallbackSlot: 'IMG_2701 · 왼쪽 1번째 볼',
             outerHex: '#7393B8',
-            pairLabel: '퓨어 아이보리 원피스 × 더스티 콘플라워 블루 모헤어',
-            innerSpec: 'P-001 코바늘 원피스 · 퓨어 아이보리 1합 통실 (IMG_2704)',
-            outerSpec: 'P-002 대바늘 가디건 · 더스티 콘플라워 블루 모헤어 (IMG_2701)',
-            trimSpec: '웜톤 변경 시 #4 연베이지 + 로지 코코아 브라운 모헤어 가능',
+            innerSpec: 'P-001 코바늘 원피스 · 퓨어 아이보리 1합 통실',
+            outerSpec: 'P-002 대바늘 가디건 · 더스티 콘플라워 블루 모헤어',
+            trimSpec: '웜톤 대안 조합: #4 연베이지 + 로지 코코아 브라운 모헤어',
+            extraYarns: [
+              { id: 'beige-4', label: '대안 이너: #4 연베이지 (IMG_2708·1번째)' },
+              { id: 'mohair-cocoa', label: '대안 가디건: 코코아 모헤어 (IMG_2711·2번째)' }
+            ],
             patterns: ['P-001', 'P-002']
           },
           {
             code: 'Set 06',
-            name: '롤업 데님 & 크롭 링거티 (신작)',
-            innerHex: '#F5EFE2',
-            outerHex: '#3E5984',
-            pairLabel: '크림 스페클/아이보리 반팔티 × 인디고 롤업 데님',
-            innerSpec: 'P-003 크롭 반팔 티셔츠 (2.5~2.75cm) · 목·소매 데님 1단 배색',
-            outerSpec: 'P-004 대바늘 롤업 팬츠 (총장 4.6cm) · #25 머스타드 스티치 자수',
-            trimSpec: '롤업 단: #58 아이스블루/아이보리 가짜 롤업 4단 · 앞스냅 1쌍',
-            patterns: ['P-003', 'P-004']
+            name: '롤업 데님 & 조개 크롭티 (제작중)',
+            innerRole: '데님 본판 (샘플중)',
+            innerYarnId: 'denim-indigo',
+            innerFallbackName: '인디고 진청 데님 1합',
+            innerFallbackSlot: 'IMG_2707 · 위에서 3번째 통',
+            innerHex: '#3E5984',
+            outerRole: '스티치 자수실',
+            outerYarnId: 'mustard-25',
+            outerFallbackName: '#25 머스타드 1합',
+            outerFallbackSlot: 'IMG_2705 · 맨 위 1번째 통',
+            outerHex: '#D1AA4B',
+            innerSpec: 'P-004 대바늘 롤업 데님 팬츠 (v0.4 · 총장 4.6cm · 현재 샘플 제작 중!)',
+            outerSpec: '매칭 상의: 완성된 베이비 핑크 조개단 크롭티 (P-003 v2.0)',
+            trimSpec: '가짜 롤업 안감 4단: #58 아이스블루 또는 퓨어 아이보리 배색',
+            extraYarns: [
+              { id: 'denim-classic', label: '중청 대안 (IMG_2707·4번째)' },
+              { id: 'denim-dusty', label: '벽청 대안 (IMG_2704·3번째)' },
+              { id: 'ice-sky-58', label: '롤업안감 #58 (IMG_2708·4번째)' }
+            ],
+            patterns: ['P-004', 'P-003']
           }
         ];
 
-        var stateLabels = ['제작 대기', '1벌 완료', '세트 완성'];
+        var stateLabels = ['제작 대기', '제작 진행중', '세트 완성'];
         document.getElementById('wardrobe-grid').innerHTML = sets.map(function (s) {
           var st = userState.setStatuses[s.code] || 0;
+          var extraHtml = (s.extraYarns && s.extraYarns.length)
+            ? '<div class="yarn-alt-strip">' + s.extraYarns.map(function (ex) {
+                return '<button type="button" class="yarn-mini-pill" data-locate-yarn="' + escapeHtml(ex.id) + '">◎ ' + escapeHtml(ex.label) + '</button>';
+              }).join('') + '</div>'
+            : '';
           return '<article class="set-card">' +
             '<div class="set-card-head">' +
               '<span class="work-num">' + escapeHtml(s.code) + '</span>' +
               '<h3 class="set-title">' + escapeHtml(s.name) + '</h3>' +
               '<button type="button" class="status-toggle" data-cycle-set="' + escapeHtml(s.code) + '" data-state="' + st + '">' + stateLabels[st] + '</button>' +
             '</div>' +
-            '<div class="swatch-pair">' +
-              '<span class="swatch-dot" style="background:' + s.innerHex + ';"></span>' +
-              '<span class="swatch-dot" style="background:' + s.outerHex + ';margin-left:-12px;"></span>' +
-              '<span class="swatch-label">' + escapeHtml(s.pairLabel) + '</span>' +
+            '<div class="yarn-pair-grid">' +
+              renderYarnCropChip(s.innerRole, s.innerYarnId, s.innerFallbackName, s.innerFallbackSlot, s.innerHex) +
+              renderYarnCropChip(s.outerRole, s.outerYarnId, s.outerFallbackName, s.outerFallbackSlot, s.outerHex) +
             '</div>' +
+            extraHtml +
             '<div class="set-meta-lines">' +
               '<div><strong>상의·이너:</strong> ' + escapeHtml(s.innerSpec) + '</div>' +
               '<div><strong>하의·아우터:</strong> ' + escapeHtml(s.outerSpec) + '</div>' +
@@ -2986,10 +3416,82 @@
           '</div>';
         }).join('');
 
-        renderStashProse('');
+        var searchEl = document.getElementById('stash-search');
+        renderStashProse(searchEl ? searchEl.value : '');
+      }
+
+      function renderStashPhotoExplorer(query) {
+        var box = document.getElementById('stash-photo-explorer');
+        if (!box) return;
+        if (!visualDb || !visualDb.photos || !visualDb.yarns) {
+          box.innerHTML = '<div class="sync-panel" style="margin-bottom:20px;">' +
+            '<div><strong>실 사진 데이터를 아직 불러오지 않았습니다.</strong><div style="font-size:13px;color:var(--ink-muted);margin-top:2px;">상단 [동기화] 버튼을 누르면 13장 원본 사진과 47개 크롭 위치가 저장됩니다.</div></div>' +
+            '<button type="button" class="primary-action-btn" id="stash-sync-visuals-btn">사진 데이터 동기화</button>' +
+          '</div>';
+          return;
+        }
+        var q = (query || '').trim().toLowerCase();
+        var order = visualDb.photoOrder || Object.keys(visualDb.photos);
+        var allYarns = Object.keys(visualDb.yarns).map(function (k) { return visualDb.yarns[k]; });
+        var cardsHtml = [];
+
+        order.forEach(function (pid) {
+          var ph = visualDb.photos[pid];
+          if (!ph) return;
+          var items = allYarns.filter(function (y) { return y.photoId === pid; })
+            .sort(function (a, b) { return a.indexInPhoto - b.indexInPhoto; });
+          if (q) {
+            var photoHit = (pid + ' ' + ph.title + ' ' + ph.layoutHint).toLowerCase().indexOf(q) !== -1;
+            if (!photoHit) {
+              items = items.filter(function (y) {
+                return (y.name + ' ' + y.slot + ' ' + y.type + ' ' + y.setUse).toLowerCase().indexOf(q) !== -1;
+              });
+            }
+          }
+          if (!items.length) return;
+
+          cardsHtml.push(
+            '<article class="photo-index-card">' +
+              '<div class="photo-card-top">' +
+                '<div style="min-width:0;">' +
+                  '<div class="eyebrow" style="color:var(--accent);">' + escapeHtml(pid) + '</div>' +
+                  '<div style="font-size:15px;font-weight:700;color:var(--ink);margin-top:1px;">' + escapeHtml(ph.title) + '</div>' +
+                  '<div style="font-size:12px;color:var(--ink-muted);">' + escapeHtml(ph.layoutHint) + '</div>' +
+                '</div>' +
+                '<button type="button" class="mini-link-btn" data-locate-yarn="' + escapeHtml(items[0].id) + '">전체사진</button>' +
+              '</div>' +
+              '<div class="photo-slot-list">' +
+                items.map(function (y) {
+                  return '<button type="button" class="photo-slot-btn" data-locate-yarn="' + escapeHtml(y.id) + '">' +
+                    '<img class="yarn-crop-thumb" style="width:38px;height:38px;" src="' + y.thumb + '" alt="' + escapeHtml(y.name) + '" loading="lazy" />' +
+                    '<span style="min-width:0;">' +
+                      '<span style="display:block;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' +
+                        '<span class="slot-num-badge">' + y.indexInPhoto + '</span>' + escapeHtml(y.name) +
+                      '</span>' +
+                      '<span style="display:block;font-size:11.5px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' +
+                        escapeHtml(y.slot + (y.setUse ? ' · ' + y.setUse : '')) +
+                      '</span>' +
+                    '</span>' +
+                    '<span style="font-size:12px;color:var(--accent);font-weight:700;">위치 ›</span>' +
+                  '</button>';
+                }).join('') +
+              '</div>' +
+            '</article>'
+          );
+        });
+
+        box.innerHTML =
+          '<div class="section-divider-head" style="margin-top:6px;">' +
+            '<h2 class="section-h2">사진 기준으로 보유 실 찾기</h2>' +
+            '<span class="rail-count">' + cardsHtml.length + '장 표시 · 누르면 원본 위치 강조</span>' +
+          '</div>' +
+          (cardsHtml.length
+            ? '<div class="photo-card-grid">' + cardsHtml.join('') + '</div>'
+            : '<p style="font-size:14px;color:var(--ink-muted);margin-bottom:24px;">검색어와 일치하는 실 사진이 없습니다.</p>');
       }
 
       function renderStashProse(query) {
+        renderStashPhotoExplorer(query);
         var matMd = (studioData && studioData.files && studioData.files['specs/materials-db.md']) || '';
         if (query && query.trim()) {
           var q = query.trim().toLowerCase();
@@ -3055,6 +3557,11 @@
       function hydrateStudio(bundle) {
         document.body.classList.remove('is-locked');
         studioData = bundle;
+        if (bundle && bundle.visualDb) {
+          visualDb = bundle.visualDb;
+        } else if (!visualDb) {
+          visualDb = loadJSON(LS_VISUALS, null);
+        }
         parsedPatterns = parsePatternsFromBundle(bundle.files || {});
         parsedWishItems = parseWishList((bundle.files || {})['specs/yarn-shopping-list.md'] || '');
         renderPatternShelf();
@@ -3066,13 +3573,81 @@
       }
 
       /* ---------- Modal / Sheet Helpers ---------- */
-      function openSheet(title, bodyHtml) {
+      function openSheet(title, bodyHtml, wideMode) {
+        var sheetEl = document.querySelector('#sheet-backdrop .modal-sheet');
+        if (sheetEl) sheetEl.classList.toggle('locator-wide', Boolean(wideMode));
         document.getElementById('sheet-title').textContent = title;
         document.getElementById('sheet-body').innerHTML = bodyHtml;
         document.getElementById('sheet-backdrop').classList.add('open');
       }
       function closeSheet() {
         document.getElementById('sheet-backdrop').classList.remove('open');
+      }
+
+      function openYarnLocatorModal(yarnId) {
+        if (!visualDb || !visualDb.yarns || !visualDb.yarns[yarnId]) {
+          openSheet('실 원본 사진 불러오기',
+            '<p style="margin:0 0 12px;">보내주신 실 원본 사진 데이터를 받아오려면 GitHub 동기화를 한 번 실행해 주세요.</p>' +
+            '<button type="button" class="primary-action-btn" id="modal-trigger-sync-now" style="width:100%;">지금 동기화하기</button>',
+            false
+          );
+          return;
+        }
+        var y = visualDb.yarns[yarnId];
+        var ph = visualDb.photos[y.photoId];
+        if (!ph) return;
+        var siblings = Object.keys(visualDb.yarns)
+          .map(function (k) { return visualDb.yarns[k]; })
+          .filter(function (it) { return it.photoId === y.photoId; })
+          .sort(function (a, b) { return a.indexInPhoto - b.indexInPhoto; });
+
+        var bx = y.box[0], by = y.box[1], bw = y.box[2], bh = y.box[3];
+        var tagCls = by < 14 ? ' tag-bottom' : '';
+        var pinsHtml = siblings.filter(function (s) { return s.id !== y.id; }).map(function (s) {
+          var cx = s.box[0] + s.box[2] / 2;
+          var cy = s.box[1] + s.box[3] / 2;
+          return '<button type="button" class="locator-pin" data-locate-yarn="' + escapeHtml(s.id) + '" title="' + escapeHtml(s.name) + '" style="left:' + cx.toFixed(1) + '%;top:' + cy.toFixed(1) + '%;">' + s.indexInPhoto + '</button>';
+        }).join('');
+
+        var bodyHtml =
+          '<div style="display:flex;align-items:center;gap:10px;padding:9px 11px;background:var(--bg);border:1px solid var(--card-border);border-radius:var(--r-md);margin-bottom:10px;">' +
+            '<img class="yarn-crop-thumb" style="width:46px;height:46px;" src="' + y.thumb + '" alt="' + escapeHtml(y.name) + '" />' +
+            '<div style="min-width:0;">' +
+              '<div style="font-size:12px;font-weight:700;color:var(--accent);">' + escapeHtml(y.photoId + ' · ' + y.slot) + '</div>' +
+              '<div style="font-size:15px;font-weight:700;color:var(--ink);">' + escapeHtml(y.name) + '</div>' +
+              (y.setUse ? '<div style="font-size:12px;color:var(--ink-muted);">' + escapeHtml(y.setUse) + '</div>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="locator-stage">' +
+            '<div class="locator-img-frame">' +
+              '<img src="' + ph.src + '" alt="' + escapeHtml(ph.title) + '" />' +
+              pinsHtml +
+              '<div class="locator-box' + tagCls + '" style="left:' + bx + '%;top:' + by + '%;width:' + bw + '%;height:' + bh + '%;">' +
+                '<span class="locator-tag">★ ' + y.indexInPhoto + '번째 · 여기!</span>' +
+              '</div>' +
+            '</div>' +
+            '<div style="font-size:12px;color:var(--ink-muted);margin-top:8px;">' + escapeHtml(ph.title + ' (' + ph.layoutHint + ')') + '</div>' +
+          '</div>' +
+          '<div style="font-size:12px;font-weight:700;color:var(--ink-muted);margin-bottom:6px;">이 사진 속 실 순서 (누르면 표시 이동)</div>' +
+          '<div class="photo-slot-list">' +
+            siblings.map(function (s) {
+              var isCur = s.id === y.id;
+              return '<button type="button" class="photo-slot-btn' + (isCur ? ' active-slot' : '') + '" data-locate-yarn="' + escapeHtml(s.id) + '">' +
+                '<img class="yarn-crop-thumb" style="width:34px;height:34px;" src="' + s.thumb + '" alt="' + escapeHtml(s.name) + '" />' +
+                '<span style="min-width:0;">' +
+                  '<span style="display:block;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' +
+                    '<span class="slot-num-badge">' + s.indexInPhoto + '</span>' + escapeHtml(s.name) +
+                  '</span>' +
+                  '<span style="display:block;font-size:11.5px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' +
+                    escapeHtml(s.slot) +
+                  '</span>' +
+                '</span>' +
+                '<span style="font-size:11.5px;font-weight:700;color:' + (isCur ? 'var(--accent)' : 'var(--ink-muted)') + ';">' + (isCur ? '현재 선택' : '보기') + '</span>' +
+              '</button>';
+            }).join('') +
+          '</div>';
+
+        openSheet(y.photoId + ' 실 위치 확인', bodyHtml, true);
       }
 
       function openPatModal() {
@@ -3095,11 +3670,11 @@
           openPatModal();
           return;
         }
-        showToast('GitHub 최신 문서 확인 중...');
+        showToast('GitHub 최신 문서·사진 확인 중...');
         try {
           var fresh = await fetchFromGitHub(pat);
           hydrateStudio(fresh);
-          showToast('최신 도안·리스트 동기화 완료');
+          showToast('최신 도안·실 사진 동기화 완료');
         } catch (err) {
           showToast('동기화 실패: 토큰 권한을 확인해 주세요');
         }
@@ -3116,6 +3691,19 @@
         }
         if (aaPop.classList.contains('open') && !t.closest('#aa-popover')) {
           aaPop.classList.remove('open');
+        }
+
+        var locateBtn = t.closest('[data-locate-yarn]');
+        if (locateBtn) {
+          e.stopPropagation();
+          openYarnLocatorModal(locateBtn.getAttribute('data-locate-yarn'));
+          return;
+        }
+
+        if (t.closest('#stash-sync-visuals-btn') || t.closest('#modal-trigger-sync-now')) {
+          closeSheet();
+          triggerLiveSync();
+          return;
         }
 
         if (t.closest('#brand-home-btn')) {
