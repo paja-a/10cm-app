@@ -2141,11 +2141,34 @@
         grid-template-columns: minmax(0, 1fr);
       }
     }
+    .tower-home-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 9999px;
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--ink-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tower-home-pill:hover { color: var(--ink); background: var(--interact-hover); }
+    body[data-theme="eink"] .tower-home-pill {
+      border: 1.25px solid #000000;
+      background: #FFFFFF;
+      color: #000000;
+    }
   </style>
 </head>
 <body data-theme="paper" data-font="sans">
   <header class="masthead" id="masthead">
     <div class="brand-group">
+      <a class="tower-home-pill" href="/" aria-label="관제탑으로 돌아가기">← 관제탑</a>
       <button type="button" class="brand-mark" id="brand-home-btn">포리 작업실</button>
       <span class="brand-sub">10cm Knit &amp; Crochet Studio</span>
     </div>
@@ -2410,7 +2433,31 @@
       var LS_STATE   = 'pori_studio_state_v1';
       var LS_CACHE   = 'pori_studio_cache_v1';
       var LS_VISUALS = 'pori_studio_visuals_v1';
+      var LS_MASTER_PAT = 'paja_master_pat_v1';
       var LS_PAT     = 'pori_studio_pat_v1';
+
+      function getSharedPat() {
+        try { return (localStorage.getItem(LS_MASTER_PAT) || localStorage.getItem(LS_PAT) || '').trim(); } catch (e) { return ''; }
+      }
+      function saveSharedPat(val) {
+        var v = String(val || '').trim();
+        if (!v) return;
+        try { localStorage.setItem(LS_MASTER_PAT, v); localStorage.setItem(LS_PAT, v); } catch (e) {}
+      }
+      function ingestHashPat() {
+        try {
+          var m = (window.location.hash || '').match(/[#&]pat=([^&]+)/);
+          if (m && m[1]) {
+            var tok = decodeURIComponent(m[1]).trim();
+            if (tok.length >= 10) {
+              saveSharedPat(tok);
+              try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+              return tok;
+            }
+          }
+        } catch (e) {}
+        return '';
+      }
 
       var STITCH_GLOSSARY = {
         'M1L': { title: 'M1L · 왼코 늘리기 (+1코)', desc: '두 코 사이 가로실을 바늘로 앞에서 뒤로 걸어 올린 뒤, 뒤쪽 고리를 꼬아 겉뜨기합니다. 구멍 없이 왼쪽으로 기우는 늘림코입니다.' },
@@ -2557,8 +2604,7 @@
 
       async function bootDataSources() {
         applyPrefs();
-        var pat = '';
-        try { pat = localStorage.getItem(LS_PAT) || ''; } catch (e) {}
+        var pat = ingestHashPat() || getSharedPat();
         var cached = loadJSON(LS_CACHE, null);
         if (cached && cached.files && Object.keys(cached.files).length > 0) {
           hydrateStudio(cached);
@@ -3507,8 +3553,7 @@
         var srcBadge = document.getElementById('sync-source-badge');
         var stText = document.getElementById('sync-status-text');
         var tmText = document.getElementById('sync-time-text');
-        var hasPat = false;
-        try { hasPat = Boolean(localStorage.getItem(LS_PAT)); } catch (e) {}
+        var hasPat = Boolean(getSharedPat());
 
         if (studioData && studioData.source === 'github-live') {
           srcBadge.textContent = 'GITHUB LIVE SYNC';
@@ -3651,10 +3696,9 @@
       }
 
       function openPatModal() {
-        var cur = '';
-        try { cur = localStorage.getItem(LS_PAT) || ''; } catch (e) {}
+        var cur = getSharedPat();
         openSheet('GitHub 비공개 저장소 토큰 설정',
-          '<p style="margin:0 0 8px;">GitHub Settings → Fine-grained tokens에서 <strong>paja-a/10cm</strong> 저장소의 <code>Contents: Read-only</code> 권한만 켠 토큰을 입력해 주세요. 토큰은 외부 서버 없이 이 기기 브라우저(localStorage)에만 저장됩니다.</p>' +
+          '<p style="margin:0 0 8px;"><strong>관제탑(paja-a.github.io)</strong>에 등록한 <code>All repositories · Contents: Read-only</code> 마스터 토큰을 모든 앱이 자동 공유합니다. 직접 변경 시에도 전 앱에 함께 저장됩니다.</p>' +
           '<input type="password" class="token-field" id="modal-pat-input" placeholder="github_pat_..." value="' + escapeHtml(cur) + '" />' +
           '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
             (cur ? '<button type="button" class="icon-btn" id="modal-pat-clear">토큰 삭제</button>' : '') +
@@ -3664,8 +3708,7 @@
       }
 
       async function triggerLiveSync() {
-        var pat = '';
-        try { pat = localStorage.getItem(LS_PAT) || ''; } catch (e) {}
+        var pat = getSharedPat();
         if (!pat) {
           openPatModal();
           return;
@@ -3892,14 +3935,14 @@
         if (t.closest('#modal-pat-save')) {
           var val = (document.getElementById('modal-pat-input').value || '').trim();
           if (val) {
-            try { localStorage.setItem(LS_PAT, val); } catch (err) {}
+            saveSharedPat(val);
             closeSheet();
             triggerLiveSync();
           }
           return;
         }
         if (t.closest('#modal-pat-clear')) {
-          try { localStorage.removeItem(LS_PAT); } catch (err) {}
+          try { localStorage.removeItem(LS_PAT); localStorage.removeItem(LS_MASTER_PAT); } catch (err) {}
           closeSheet();
           renderStudioView();
           showToast('저장된 토큰을 삭제했습니다');
@@ -3908,7 +3951,7 @@
         if (t.closest('#lock-connect-btn')) {
           var lval = (document.getElementById('lock-pat-input').value || '').trim();
           if (lval) {
-            try { localStorage.setItem(LS_PAT, lval); } catch (err) {}
+            saveSharedPat(lval);
             triggerLiveSync();
           }
         }
