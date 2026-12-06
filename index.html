@@ -2297,7 +2297,17 @@
         </div>
       </details>
 
+      <div class="section-divider-head" style="margin-top:6px;">
+        <h2 class="section-h2">파스텔 원피스 · 투피스 옷장 5선</h2>
+        <span class="rail-count">Set 01 ~ Set 05</span>
+      </div>
       <div class="set-grid" id="wardrobe-grid"></div>
+
+      <div class="section-divider-head">
+        <h2 class="section-h2">크롭티 + 가디건 + 롤업 청바지 3피스 추천</h2>
+        <span class="rail-count">1호 피팅 후 피코·기장 확정</span>
+      </div>
+      <div class="set-grid" id="denim-capsule-grid"></div>
 
       <div class="section-divider-head">
         <h2 class="section-h2">포리(Pori) 실측 치수 &amp; 검증 게이지</h2>
@@ -2485,7 +2495,7 @@
         selectedPartByPattern: {},
         counters: {},
         checkedSteps: {},
-        setStatuses: { 'Set 01': 1, 'Set 06': 1 },
+        setStatuses: { 'Set 01': 1, 'Denim 01': 1 },
         cart: {},
         shopFilter: 'all'
       });
@@ -3238,163 +3248,205 @@
       }
 
       function renderCoordiView() {
-        var sets = [
+        var stateLabels = ['제작 대기', '제작 진행중', '세트 완성'];
+
+        var pastelSets = [
           {
             code: 'Set 01',
             name: '피치 밀크 · 크롭티 투피스',
-            innerRole: '상의 (완성)',
-            innerYarnId: 'baby-pink',
-            innerFallbackName: '베이비 핑크 1합',
-            innerFallbackSlot: 'IMG_2702 · 정중앙 사각통',
-            innerHex: '#F5C6D0',
-            outerRole: '아우터 (제작중)',
-            outerYarnId: 'mohair-ivory',
-            outerFallbackName: '아이보리 화이트 모헤어',
-            outerFallbackSlot: 'IMG_2710 · 맨 위 1번째 볼',
-            outerHex: '#FAF7F0',
-            innerSpec: 'P-003 코바늘 크롭티 (v2.0) · 치마 2단 + 조개단 본판 완성! (피코 여부 미정)',
-            outerSpec: 'P-002 대바늘 가디건 · 아이보리 모헤어 현재 뜨는 중!',
-            trimSpec: '여밈: 안쪽 4~5mm 투명스냅 단독 부착 (겉면 리본 생략 기본 검토)',
+            chips: [
+              { role: '상의 (완성)', id: 'baby-pink', name: '베이비 핑크 1합', slot: 'IMG_2702 · 정중앙 사각통', hex: '#F5C6D0' },
+              { role: '아우터 (제작중)', id: 'mohair-ivory', name: '아이보리 화이트 모헤어', slot: 'IMG_2710 · 맨 위 1번째 볼', hex: '#FAF7F0' }
+            ],
+            lines: [
+              { k: '상의·이너', v: 'P-003 코바늘 크롭티 (v2.0) · 치마 2단 + 조개단 본판 완성! (피코 미정)' },
+              { k: '아우터', v: 'P-002 대바늘 가디건 · 아이보리 모헤어 현재 뜨는 중!' },
+              { k: '마감·호환', v: '안쪽 4~5mm 투명스냅 단독 부착 · 아래 Denim 01 청바지와 3피스 직결!' }
+            ],
             extraYarns: [],
             patterns: ['P-003', 'P-002']
           },
           {
             code: 'Set 02',
             name: '소다 레몬 · 포리 메인룩',
-            innerRole: '이너 원피스',
-            innerYarnId: 'sage-mint',
-            innerFallbackName: '미스티 세이지민트 1합',
-            innerFallbackSlot: 'IMG_2708 · 위에서 3번째 통',
-            innerHex: '#BFE3D8',
-            outerRole: '아우터 가디건',
-            outerYarnId: 'mohair-lemon',
-            outerFallbackName: '레몬 버터 연노랑 모헤어',
-            outerFallbackSlot: 'IMG_2709 · 왼쪽 1번째 볼',
-            outerHex: '#F6EBA8',
-            innerSpec: 'P-001 코바늘 롱 원피스 · 미스티 세이지민트 1합 통실',
-            outerSpec: 'P-002 대바늘 가디건 · 레몬 버터 연노랑 모헤어 (무구멍 신작)',
-            trimSpec: '목 피코: 미스티 세이지민트 · 포리 민트 헤어 시그니처 착샷 1순위',
+            chips: [
+              { role: '이너 원피스', id: 'sage-mint', name: '미스티 세이지민트 1합', slot: 'IMG_2708 · 위에서 3번째 통', hex: '#BFE3D8' },
+              { role: '아우터 가디건', id: 'mohair-lemon', name: '레몬 버터 연노랑 모헤어', slot: 'IMG_2709 · 왼쪽 1번째 볼', hex: '#F6EBA8' }
+            ],
+            lines: [
+              { k: '이너', v: 'P-001 코바늘 롱 원피스 · 미스티 세이지민트 1합 통실' },
+              { k: '아우터', v: 'P-002 대바늘 가디건 · 레몬 버터 연노랑 모헤어 (무구멍 신작)' },
+              { k: '마감 포인트', v: '목 피코: 미스티 세이지민트 · 포리 민트 헤어 시그니처 착샷 1순위' }
+            ],
             extraYarns: [],
             patterns: ['P-001', 'P-002']
           },
           {
             code: 'Set 03',
             name: '멜론 가든 (1-of-1)',
-            innerRole: '이너 원피스',
-            innerYarnId: 'watercolor-2712',
-            innerFallbackName: '연두·피치 수채화 손염색',
-            innerFallbackSlot: 'IMG_2712 · 단독 케이크 볼',
-            innerHex: '#DCECCB',
-            outerRole: '아우터 가디건',
-            outerYarnId: 'mohair-oatmeal',
-            outerFallbackName: '오트밀 크림 베이지 모헤어',
-            outerFallbackSlot: 'IMG_2710 · 가운데 2번째 볼',
-            outerHex: '#E8DEC8',
-            innerSpec: 'P-001 코바늘 원피스 · 수채화 손염색 케이크 (단 1벌 한정)',
-            outerSpec: 'P-002 대바늘 가디건 · 오트밀 크림 베이지 모헤어',
-            trimSpec: '원피스 조개단·가디건 목피코 모두 퓨어 아이보리 단색 통일',
+            chips: [
+              { role: '이너 원피스', id: 'watercolor-2712', name: '연두·피치 수채화 손염색', slot: 'IMG_2712 · 단독 케이크 볼', hex: '#DCECCB' },
+              { role: '아우터 가디건', id: 'mohair-oatmeal', name: '오트밀 크림 베이지 모헤어', slot: 'IMG_2710 · 가운데 2번째 볼', hex: '#E8DEC8' }
+            ],
+            lines: [
+              { k: '이너', v: 'P-001 코바늘 원피스 · 수채화 손염색 케이크 (단 1벌 한정)' },
+              { k: '아우터', v: 'P-002 대바늘 가디건 · 오트밀 크림 베이지 모헤어' },
+              { k: '마감 포인트', v: '원피스 조개단·가디건 목피코 모두 #2 아이베이지 단색 통일' }
+            ],
             extraYarns: [
-              { id: 'pure-ivory', label: '배색실: 퓨어 아이보리 (IMG_2704·2번째)' }
+              { id: 'pure-ivory', label: '배색실: #2 아이베이지 (IMG_2704·2번째)' }
             ],
             patterns: ['P-001', 'P-002']
           },
           {
             code: 'Set 04',
             name: '프로스트 소라',
-            innerRole: '이너 원피스',
-            innerYarnId: 'ice-sky-58',
-            innerFallbackName: '#58 아이스 스카이블루',
-            innerFallbackSlot: 'IMG_2708 · 위에서 4번째 통',
-            innerHex: '#BDD9EE',
-            outerRole: '아우터 가디건',
-            outerYarnId: 'mohair-silver',
-            outerFallbackName: '실버 아이스 그레이 모헤어',
-            outerFallbackSlot: 'IMG_2701 · 오른쪽 2번째 볼',
-            outerHex: '#DDE1E6',
-            innerSpec: 'P-001 코바늘 원피스 · #58 아이스 스카이블루 1합 통실',
-            outerSpec: 'P-002 대바늘 가디건 · 실버 아이스 그레이 모헤어',
-            trimSpec: '목 피코: #58 아이스블루 또는 퓨어 아이보리',
+            chips: [
+              { role: '이너 원피스', id: 'ice-sky-58', name: '#58 아이스 스카이블루', slot: 'IMG_2708 · 위에서 4번째 통', hex: '#BDD9EE' },
+              { role: '아우터 가디건', id: 'mohair-silver', name: '실버 아이스 그레이 모헤어', slot: 'IMG_2701 · 오른쪽 2번째 볼', hex: '#DDE1E6' }
+            ],
+            lines: [
+              { k: '이너', v: 'P-001 코바늘 원피스 · #58 아이스 스카이블루 1합 통실' },
+              { k: '아우터', v: 'P-002 대바늘 가디건 · 실버 아이스 그레이 모헤어' },
+              { k: '마감 포인트', v: '목 피코: #58 아이스블루 또는 #2 아이베이지' }
+            ],
             extraYarns: [],
             patterns: ['P-001', 'P-002']
           },
           {
             code: 'Set 05',
             name: '코튼 블루베리',
-            innerRole: '이너 원피스',
-            innerYarnId: 'pure-ivory',
-            innerFallbackName: '퓨어 아이보리 1합',
-            innerFallbackSlot: 'IMG_2704 · 위에서 2번째 통',
-            innerHex: '#F9F6EE',
-            outerRole: '아우터 가디건',
-            outerYarnId: 'mohair-cornflower',
-            outerFallbackName: '더스티 콘플라워 블루 모헤어',
-            outerFallbackSlot: 'IMG_2701 · 왼쪽 1번째 볼',
-            outerHex: '#7393B8',
-            innerSpec: 'P-001 코바늘 원피스 · 퓨어 아이보리 1합 통실',
-            outerSpec: 'P-002 대바늘 가디건 · 더스티 콘플라워 블루 모헤어',
-            trimSpec: '웜톤 대안 조합: #4 연베이지 + 로지 코코아 브라운 모헤어',
+            chips: [
+              { role: '이너 원피스', id: 'pure-ivory', name: '#2 아이베이지 1합', slot: 'IMG_2704 · 위에서 2번째 통', hex: '#F5EFE4' },
+              { role: '아우터 가디건', id: 'mohair-cornflower', name: '더스티 콘플라워 블루 모헤어', slot: 'IMG_2701 · 왼쪽 1번째 볼', hex: '#7393B8' }
+            ],
+            lines: [
+              { k: '이너', v: 'P-001 코바늘 원피스 · 니트그리다 #2 아이베이지 1합 통실' },
+              { k: '아우터', v: 'P-002 대바늘 가디건 · 더스티 콘플라워 블루 모헤어' },
+              { k: '마감 포인트', v: '웜톤 대안 조합: #4 연베이지 + 로지 코코아 브라운 모헤어' }
+            ],
             extraYarns: [
               { id: 'beige-4', label: '대안 이너: #4 연베이지 (IMG_2708·1번째)' },
               { id: 'mohair-cocoa', label: '대안 가디건: 코코아 모헤어 (IMG_2711·2번째)' }
             ],
             patterns: ['P-001', 'P-002']
-          },
-          {
-            code: 'Set 06',
-            name: '롤업 데님 & 조개 크롭티 (제작중)',
-            innerRole: '데님 본판 (샘플중)',
-            innerYarnId: 'denim-indigo',
-            innerFallbackName: '인디고 진청 데님 1합',
-            innerFallbackSlot: 'IMG_2707 · 위에서 3번째 통',
-            innerHex: '#3E5984',
-            outerRole: '스티치 자수실',
-            outerYarnId: 'mustard-25',
-            outerFallbackName: '#25 머스타드 1합',
-            outerFallbackSlot: 'IMG_2705 · 맨 위 1번째 통',
-            outerHex: '#D1AA4B',
-            innerSpec: 'P-004 대바늘 롤업 데님 팬츠 (v0.4 · 총장 4.6cm · 현재 샘플 제작 중!)',
-            outerSpec: '매칭 상의: 완성된 베이비 핑크 조개단 크롭티 (P-003 v2.0)',
-            trimSpec: '가짜 롤업 안감 4단: #58 아이스블루 또는 퓨어 아이보리 배색',
-            extraYarns: [
-              { id: 'denim-classic', label: '중청 대안 (IMG_2707·4번째)' },
-              { id: 'denim-dusty', label: '벽청 대안 (IMG_2704·3번째)' },
-              { id: 'ice-sky-58', label: '롤업안감 #58 (IMG_2708·4번째)' }
-            ],
-            patterns: ['P-004', 'P-003']
           }
         ];
 
-        var stateLabels = ['제작 대기', '제작 진행중', '세트 완성'];
-        document.getElementById('wardrobe-grid').innerHTML = sets.map(function (s) {
-          var st = userState.setStatuses[s.code] || 0;
-          var extraHtml = (s.extraYarns && s.extraYarns.length)
-            ? '<div class="yarn-alt-strip">' + s.extraYarns.map(function (ex) {
-                return '<button type="button" class="yarn-mini-pill" data-locate-yarn="' + escapeHtml(ex.id) + '">◎ ' + escapeHtml(ex.label) + '</button>';
-              }).join('') + '</div>'
-            : '';
-          return '<article class="set-card">' +
-            '<div class="set-card-head">' +
-              '<span class="work-num">' + escapeHtml(s.code) + '</span>' +
-              '<h3 class="set-title">' + escapeHtml(s.name) + '</h3>' +
-              '<button type="button" class="status-toggle" data-cycle-set="' + escapeHtml(s.code) + '" data-state="' + st + '">' + stateLabels[st] + '</button>' +
-            '</div>' +
-            '<div class="yarn-pair-grid">' +
-              renderYarnCropChip(s.innerRole, s.innerYarnId, s.innerFallbackName, s.innerFallbackSlot, s.innerHex) +
-              renderYarnCropChip(s.outerRole, s.outerYarnId, s.outerFallbackName, s.outerFallbackSlot, s.outerHex) +
-            '</div>' +
-            extraHtml +
-            '<div class="set-meta-lines">' +
-              '<div><strong>상의·이너:</strong> ' + escapeHtml(s.innerSpec) + '</div>' +
-              '<div><strong>하의·아우터:</strong> ' + escapeHtml(s.outerSpec) + '</div>' +
-              '<div><strong>마감 포인트:</strong> ' + escapeHtml(s.trimSpec) + '</div>' +
-            '</div>' +
-            '<div class="set-actions">' +
-              s.patterns.map(function (pid) {
-                return '<button type="button" class="mini-link-btn" data-jump-pattern="' + pid + '">' + pid + ' 도안 열기 →</button>';
-              }).join('') +
-            '</div>' +
-          '</article>';
-        }).join('');
+        var denimSets = [
+          {
+            code: 'Denim 01',
+            name: '피치 밀크 데님 (현재 제작 중 1호!)',
+            chips: [
+              { role: '크롭티 (완성)', id: 'baby-pink', name: '베이비 핑크 1합', slot: 'IMG_2702 · 정중앙 통', hex: '#F5C6D0' },
+              { role: '가디건 (제작중)', id: 'mohair-ivory', name: '아이보리 화이트 모헤어', slot: 'IMG_2710 · 맨 위 1번째', hex: '#FAF7F0' },
+              { role: '청바지 본판 (제작중)', id: 'sky-light-denim', name: '#60 미디엄블루 1합', slot: 'IMG_2707 · 맨 아래 6번째', hex: '#6290C3' },
+              { role: '청바지 밑단 (완료)', id: 'pure-ivory', name: '#2 아이베이지 1합', slot: 'IMG_2704 · 위에서 2번째', hex: '#F5EFE4' }
+            ],
+            lines: [
+              { k: '배색 원리', v: '가디건(아이보리) ↔ 바지 롤업단(#2 아이베이지)이 상·하단에서 웜 화이트로 잡아줘 핑크×미디엄블루가 정돈됨' },
+              { k: '피팅 체크', v: '3벌 착장 후 ① 크롭티 목·진동 피코 유무, ② 조개단·가디건 겹침 비율 확정' }
+            ],
+            extraYarns: [
+              { id: 'mustard-25', label: '스티치: #25 머스타드 (IMG_2705·1번째)' }
+            ],
+            patterns: ['P-003', 'P-002', 'P-004']
+          },
+          {
+            code: 'Denim 02',
+            name: '코코아 밀크티 & 인디고 진청',
+            chips: [
+              { role: '크롭티 (P-003)', id: 'pure-ivory', name: '#2 아이베이지 1합', slot: 'IMG_2704 · 위에서 2번째', hex: '#F5EFE4' },
+              { role: '가디건 (P-002)', id: 'mohair-cocoa', name: '로지 코코아 브라운 모헤어', slot: 'IMG_2711 · 가운데 2번째', hex: '#8A6763' },
+              { role: '청바지 본판 (P-004)', id: 'denim-indigo', name: '인디고 진청 데님 1합', slot: 'IMG_2707 · 위에서 3번째', hex: '#375172' },
+              { role: '청바지 롤업 밑단', id: 'pure-ivory', name: '#2 아이베이지 1합', slot: 'IMG_2704 · 위에서 2번째', hex: '#F5EFE4' }
+            ],
+            lines: [
+              { k: '배색 원리', v: '크롭티와 바지 밑단을 #2 아이베이지 한 실로 일치시켜 코코아×진청 빈티지 대비를 깔끔하게 연결' },
+              { k: '호환 팁', v: '#2 아이베이지 크롭티 1벌만 떠 두면 아래 Denim 03·04 가디건과 모두 공용 착용 가능!' }
+            ],
+            extraYarns: [
+              { id: 'mustard-25', label: '스티치: #25 머스타드 (IMG_2705·1번째)' }
+            ],
+            patterns: ['P-003', 'P-002', 'P-004']
+          },
+          {
+            code: 'Denim 03',
+            name: '레몬 버터 & 미디엄 데님 (포리 하이틴룩)',
+            chips: [
+              { role: '크롭티 (P-003)', id: 'pure-ivory', name: '#2 아이베이지 1합', slot: 'IMG_2704 · 위에서 2번째', hex: '#F5EFE4' },
+              { role: '가디건 (Set 02 호환)', id: 'mohair-lemon', name: '레몬 버터 연노랑 모헤어', slot: 'IMG_2709 · 왼쪽 1번째', hex: '#F6EBA8' },
+              { role: '청바지 본판 (P-004)', id: 'sky-light-denim', name: '#60 미디엄블루 1합', slot: 'IMG_2707 · 맨 아래 6번째', hex: '#6290C3' },
+              { role: '청바지 롤업 밑단', id: 'pure-ivory', name: '#2 아이베이지 1합', slot: 'IMG_2704 · 위에서 2번째', hex: '#F5EFE4' }
+            ],
+            lines: [
+              { k: '배색 원리', v: '노랑×데님블루 경쾌한 대비를 #2 아이베이지가 중화 · 포리 민트 헤어와 최상 궁합' },
+              { k: '바지 대안', v: '지금 뜨고 있는 #60 미디엄블루 바지 그대로 입히거나 클래식 중청(IMG_2707·4번째) 매칭' }
+            ],
+            extraYarns: [
+              { id: 'denim-classic', label: '바지 대안: 클래식 중청 (IMG_2707·4번째)' },
+              { id: 'butter-yellow-23', label: '상의 변형: #23 버터옐로 (IMG_2702·좌하단)' }
+            ],
+            patterns: ['P-003', 'P-002', 'P-004']
+          },
+          {
+            code: 'Denim 04',
+            name: '애플 레드 프레피 데님 (썸네일 포인트룩)',
+            chips: [
+              { role: '크롭티 (P-003)', id: 'pure-ivory', name: '#2 아이베이지 1합', slot: 'IMG_2704 · 위에서 2번째', hex: '#F5EFE4' },
+              { role: '가디건 (P-002)', id: 'mohair-apple-red', name: '홀리데이 애플 레드 모헤어', slot: 'IMG_2710 · 맨 아래 3번째', hex: '#B92928' },
+              { role: '청바지 본판 (P-004)', id: 'sky-light-denim', name: '#60 미디엄블루 1합', slot: 'IMG_2707 · 맨 아래 6번째', hex: '#6290C3' },
+              { role: '청바지 롤업 밑단', id: 'pure-ivory', name: '#2 아이베이지 1합', slot: 'IMG_2704 · 위에서 2번째', hex: '#F5EFE4' }
+            ],
+            lines: [
+              { k: '배색 원리', v: '원피스 세트에서 아껴 둔 애플 레드 모헤어가 #60 미디엄블루 데님 + #2 아이베이지를 만나 프레피 정석으로 살아남' },
+              { k: '쿨톤 대안', v: '차분한 무드 선호 시 실버 그레이 모헤어(IMG_2701·2번째) + 벽청 데님(IMG_2704·3번째)' }
+            ],
+            extraYarns: [
+              { id: 'denim-dusty', label: '바지 대안: 벽청 데님 (IMG_2704·3번째)' },
+              { id: 'mohair-silver', label: '쿨톤 대안: 실버 모헤어 (IMG_2701·2번째)' }
+            ],
+            patterns: ['P-003', 'P-002', 'P-004']
+          }
+        ];
+
+        function renderCardHtml(list) {
+          return list.map(function (s) {
+            var st = userState.setStatuses[s.code] || 0;
+            var extraHtml = (s.extraYarns && s.extraYarns.length)
+              ? '<div class="yarn-alt-strip">' + s.extraYarns.map(function (ex) {
+                  return '<button type="button" class="yarn-mini-pill" data-locate-yarn="' + escapeHtml(ex.id) + '">◎ ' + escapeHtml(ex.label) + '</button>';
+                }).join('') + '</div>'
+              : '';
+            return '<article class="set-card">' +
+              '<div class="set-card-head">' +
+                '<span class="work-num">' + escapeHtml(s.code) + '</span>' +
+                '<h3 class="set-title">' + escapeHtml(s.name) + '</h3>' +
+                '<button type="button" class="status-toggle" data-cycle-set="' + escapeHtml(s.code) + '" data-state="' + st + '">' + stateLabels[st] + '</button>' +
+              '</div>' +
+              '<div class="yarn-pair-grid">' +
+                s.chips.map(function (c) {
+                  return renderYarnCropChip(c.role, c.id, c.name, c.slot, c.hex);
+                }).join('') +
+              '</div>' +
+              extraHtml +
+              '<div class="set-meta-lines">' +
+                s.lines.map(function (ln) {
+                  return '<div><strong>' + escapeHtml(ln.k) + ':</strong> ' + escapeHtml(ln.v) + '</div>';
+                }).join('') +
+              '</div>' +
+              '<div class="set-actions">' +
+                s.patterns.map(function (pid) {
+                  return '<button type="button" class="mini-link-btn" data-jump-pattern="' + pid + '">' + pid + ' 도안 열기 →</button>';
+                }).join('') +
+              '</div>' +
+            '</article>';
+          }).join('');
+        }
+
+        document.getElementById('wardrobe-grid').innerHTML = renderCardHtml(pastelSets);
+        var denimEl = document.getElementById('denim-capsule-grid');
+        if (denimEl) denimEl.innerHTML = renderCardHtml(denimSets);
 
         var modelMd = (studioData && studioData.files && studioData.files['specs/model-dolls.md']) || '';
         document.getElementById('model-spec-container').innerHTML =
