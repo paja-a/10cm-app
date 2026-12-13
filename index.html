@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#F3EFE7" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>포리 작업실 · 10cm Studio</title>
+  <title>실토리 스튜디오 · Siltori Studio</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -2183,8 +2183,8 @@
   <header class="masthead" id="masthead">
     <div class="brand-group">
       <a class="tower-home-pill" href="/" aria-label="관제탑으로 돌아가기">← 관제탑</a>
-      <button type="button" class="brand-mark" id="brand-home-btn">포리 작업실</button>
-      <span class="brand-sub">10cm Knit &amp; Crochet Studio</span>
+      <button type="button" class="brand-mark" id="brand-home-btn">실토리 스튜디오</button>
+      <span class="brand-sub">Siltori Studio · 10cm 포리</span>
     </div>
     <nav class="top-nav" aria-label="주요 메뉴">
       <button type="button" data-view-btn="patterns" class="active">도안 · 카운터</button>
@@ -2243,7 +2243,7 @@
   <main id="lock-view" class="lock-screen" style="display:none;">
     <div class="lock-card">
       <div class="eyebrow" style="color:var(--accent);">Private Studio Sync</div>
-      <h1 class="folio-h1" style="font-size:23px;margin-top:6px;">포리 작업실 연결</h1>
+      <h1 class="folio-h1" style="font-size:23px;margin-top:6px;">실토리 스튜디오 연결</h1>
       <p class="folio-sub" style="margin-bottom:14px;">비공개 저장소(<strong>paja-a/10cm</strong>) 보호를 위해 읽기 전용 토큰을 기기에 1회 등록합니다. 입력한 토큰은 이 브라우저에만 저장됩니다.</p>
       <div style="font-size:13px;line-height:1.65;color:var(--ink-body);background:var(--bg);border:1px solid var(--rule);border-radius:var(--r-md);padding:11px 13px;margin-bottom:12px;">
         <div><strong>1.</strong> GitHub → Settings → Developer settings → <strong>Fine-grained tokens</strong></div>
@@ -2709,6 +2709,7 @@
         text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (_, label) {
           return '<strong>' + label + '</strong>';
         });
+        text = text.replace(/&lt;br\s*\/?&gt;/gi, '<br />').replace(/\\\|/g, '|');
         return text;
       }
 
@@ -3719,7 +3720,7 @@
           stText.textContent = 'paja-a/10cm 실시간 동기화 연결됨';
         } else {
           srcBadge.textContent = hasPat ? 'CACHED SNAPSHOT' : 'EMBEDDED SNAPSHOT';
-          stText.textContent = '포리 작업실 데이터 로드됨 (' + Object.keys((studioData && studioData.files) || {}).length + '개 문서)';
+          stText.textContent = '실토리 스튜디오 데이터 로드됨 (' + Object.keys((studioData && studioData.files) || {}).length + '개 문서)';
         }
         if (studioData && studioData.generatedAt) {
           var d = new Date(studioData.generatedAt);

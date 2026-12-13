@@ -1,7 +1,7 @@
 {
-  "name": "포리 작업실 · 10cm Studio",
-  "short_name": "포리작업실",
-  "description": "10cm 포리 인형옷 뜨개 도안 리더기, 단수 카운터, 파스텔 옷장 배색 보드 및 원사 쇼핑 위시리스트",
+  "name": "실토리 스튜디오 · Siltori Studio",
+  "short_name": "실토리",
+  "description": "실토리 스튜디오(Siltori Studio) — 10cm 포리 인형옷 뜨개 도안 리더기, 단수 카운터, 코디 보드 및 원사 DB",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#F3EFE7",
