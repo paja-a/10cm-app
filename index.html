@@ -2109,9 +2109,10 @@
       }
       table.ed-table td[data-short="1"] {
         display: flex;
+        flex-wrap: wrap;
         align-items: baseline;
         justify-content: space-between;
-        gap: 10px;
+        gap: 4px 10px;
       }
       table.ed-table td[data-label]::before {
         content: attr(data-label);
@@ -2413,6 +2414,12 @@
         <h2 class="section-h2">원가 · 권장 판매가 요약</h2>
       </div>
       <div class="prose" id="pricing-prose-container"></div>
+
+      <div class="section-divider-head">
+        <h2 class="section-h2">계정 구축 · 국내외 판매 로드맵</h2>
+        <span class="rail-count">X · 윗치폼 · 인스타 · 쇼츠 · Ravelry · Etsy</span>
+      </div>
+      <div class="prose" id="strategy-prose-container"></div>
     </div>
   </main>
 
@@ -2802,8 +2809,9 @@
               var tds = headers.map(function (h, ci) {
                 var val = cells[ci] !== undefined ? cells[ci] : '';
                 var plainLen = val.replace(/[*`]/g, '').length;
-                var shortAttr = plainLen <= 18 ? ' data-short="1"' : '';
-                return '<td data-label="' + escapeHtml(h.replace(/[*`]/g, '')) + '"' + shortAttr + '>' + formatInline(val) + '</td>';
+                var hPlain = h.replace(/[*`]/g, '');
+                var shortAttr = (plainLen <= 16 && (plainLen + hPlain.length) <= 28) ? ' data-short="1"' : '';
+                return '<td data-label="' + escapeHtml(hPlain) + '"' + shortAttr + '>' + formatInline(val) + '</td>';
               }).join('');
               rowsHtml.push('<tr' + trAttr + '>' + tds + '</tr>');
               i++;
@@ -3720,10 +3728,13 @@
 
         var trackerMd = (studioData && studioData.files && studioData.files['tracker.md']) || '';
         var pricingMd = (studioData && studioData.files && studioData.files['costing/pricing-ledger.md']) || '';
+        var strategyMd = (studioData && studioData.files && studioData.files['insta-marketing/account-strategy.md']) || '';
         document.getElementById('tracker-table-container').innerHTML =
           '<div class="prose">' + renderMarkdown(trackerMd, { stripH1: true }).html + '</div>';
         document.getElementById('pricing-prose-container').innerHTML =
           renderMarkdown(pricingMd, { stripH1: true }).html;
+        var stratEl = document.getElementById('strategy-prose-container');
+        if (stratEl) stratEl.innerHTML = renderMarkdown(strategyMd, { stripH1: true, checkPrefix: 'ROADMAP' }).html;
       }
 
       function switchView(viewName, enterMobileReader) {
